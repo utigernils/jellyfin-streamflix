@@ -189,6 +189,8 @@ public partial class StreamFlixController
             enablePlayerChapterStrip = config.EnablePlayerChapterStrip,
             enableSeerrReadyBadge = config.EnableSeerrReadyBadge,
             enableSeerrDiscoverRows = config.EnableSeerrDiscoverRows,
+            showHeroBadges = config.ShowHeroBadges,
+            showTop10RankBadges = config.ShowTop10RankBadges,
             enableCustomClientApi = config.EnableCustomClientApi,
             clientApiAllowAuth = config.ClientApiAllowAuth,
             clientApiAllowDiscovery = config.ClientApiAllowDiscovery,
@@ -427,6 +429,16 @@ public partial class StreamFlixController
             if (request.EnableSeerrDiscoverRows.HasValue)
             {
                 config.EnableSeerrDiscoverRows = request.EnableSeerrDiscoverRows.Value;
+            }
+
+            if (request.ShowHeroBadges.HasValue)
+            {
+                config.ShowHeroBadges = request.ShowHeroBadges.Value;
+            }
+
+            if (request.ShowTop10RankBadges.HasValue)
+            {
+                config.ShowTop10RankBadges = request.ShowTop10RankBadges.Value;
             }
 
             if (!isLayoutOnly)

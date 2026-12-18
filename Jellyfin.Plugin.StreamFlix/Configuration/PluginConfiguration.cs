@@ -264,6 +264,8 @@ public class PluginConfiguration : BasePluginConfiguration
         EnablePlayerChapterStrip = true;
         EnableSeerrReadyBadge = true;
         EnableSeerrDiscoverRows = true;
+        ShowHeroBadges = true;
+        ShowTop10RankBadges = true;
         DismissedWelcomeV1Banner = false;
         EnableCustomClientApi = true;
         ClientApiAllowAuth = true;
@@ -619,6 +621,17 @@ public class PluginConfiguration : BasePluginConfiguration
     /// so titles that are not in the library yet can be requested directly from the home rows.
     /// </summary>
     public bool EnableSeerrDiscoverRows { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the badge row above hero banner and detail titles is shown
+    /// (brand initial, type label such as "Film"/"Series", "TOP 10 #n Today" and "Recently added").
+    /// </summary>
+    public bool ShowHeroBadges { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the small "#n" Top 10 rank badges are shown on poster cards.
+    /// </summary>
+    public bool ShowTop10RankBadges { get; set; } = true;
 
     /// <summary>
     /// Gets or sets a value indicating whether the administrator dismissed the one-time StreamFlix 1.0 welcome banner in plugin settings.

@@ -5,6 +5,9 @@ All notable changes to **StreamFlix for Jellyfin** are documented in this file a
 
 ## Stable Channel (`main`)
 
+### `v1.0.2.2-discover` (`1.0.2.2`) — Hero & Top 10 Badge Settings (fork)
+- **Badge settings:** Admin toggles `ShowHeroBadges` (badge row above the Hero banner and Detail titles: brand initial, `Film`/`Series`, `TOP 10 #n Today`, `Recently added`) and `ShowTop10RankBadges` (small `#n` badges on poster cards; the large Top 10 row numbers stay). Both default on and apply live after saving.
+
 ### `v1.0.2.1-discover` (`1.0.2.1`) — Seerr Discover Rows (fork)
 - **Seerr Discover Rows:** New home rows *Trending Now*, *Popular Movies to Request* and *Popular Series to Request* from Seerr's `/api/v1/discover/*` endpoints via the new `GET /StreamFlix/Seerr/Discover` endpoint (API key stays server-side, Kids/Guest/profile Seerr permissions enforced, adult and fully available titles filtered, 10-minute cache cleared on request/cancel). Cards reuse the Seerr request flow: 1-click movie requests, season picker for series, live status updates.
 - **Controls:** Admin toggle `EnableSeerrDiscoverRows` (default on); row ids `seerrtrending`, `seerrmovies`, `seerrtv` work with admin and per-profile home row order/visibility; *Trending Now* also appears in *New & Popular*.

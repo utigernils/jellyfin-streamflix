@@ -76,6 +76,9 @@ public partial class StreamFlixCoreTests
     public void SeerrDiscoverRows_DefaultOn_KnownRowIdsAndCategories()
     {
         Assert.True(new PluginConfiguration().EnableSeerrDiscoverRows);
+        Assert.True(new PluginConfiguration().ShowHeroBadges);
+        Assert.True(new PluginConfiguration().ShowTop10RankBadges);
+        Assert.Null(new SaveAdminConfigRequest().ShowHeroBadges);
         Assert.Null(new SaveAdminConfigRequest().EnableSeerrDiscoverRows);
 
         var normalized = StreamFlixController.NormalizeHomeRowIds(

@@ -39,7 +39,7 @@ const discoverRows = [
     },
 ];
 
-async function runScenario({ enableSeerrDiscoverRows = true, seerrEnabled = true, homeHiddenRows = [], profile }) {
+export async function runScenario({ enableSeerrDiscoverRows = true, seerrEnabled = true, homeHiddenRows = [], profile, extraConfig = {} }) {
     const localStore = makeStorage();
     const sessionStore = makeStorage();
     const fullProfile = { ...profile, accessToken: 'tok_sd' };
@@ -112,6 +112,7 @@ async function runScenario({ enableSeerrDiscoverRows = true, seerrEnabled = true
                     navHiddenBuiltIns: [],
                     navLibraryIds: [],
                     profiles: [profile],
+                    ...extraConfig,
                 });
             }
             if (u.includes('/StreamFlix/Hub/Bootstrap')) {
@@ -143,7 +144,7 @@ async function runScenario({ enableSeerrDiscoverRows = true, seerrEnabled = true
     win.self = win;
     vm.runInContext(combinedJs, vm.createContext(win));
     await new Promise((r) => setTimeout(r, 120));
-    return { hub: doc.getElementById('streamflix-cinema-hub'), fetchedUrls };
+    return { hub: doc.getElementById('streamflix-cinema-hub'), fetchedUrls, doc };
 }
 
 export async function runSeerrDiscoverRowChecks() {

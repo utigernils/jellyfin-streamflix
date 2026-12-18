@@ -1561,7 +1561,9 @@
             || prevNavSig !== nextNavSig
             || prevCfg.uiLanguage !== nextUiLanguage
             || Boolean(prevCfg.seerrEnabled) !== Boolean(cfg.seerrEnabled)
-            || (prevCfg.enableSeerrDiscoverRows !== false) !== (cfg.enableSeerrDiscoverRows !== false);
+            || (prevCfg.enableSeerrDiscoverRows !== false) !== (cfg.enableSeerrDiscoverRows !== false)
+            || (prevCfg.showHeroBadges !== false) !== (cfg.showHeroBadges !== false)
+            || (prevCfg.showTop10RankBadges !== false) !== (cfg.showTop10RankBadges !== false);
 
         state.pluginDisabled = false;
         state.configFresh = true;
@@ -1632,6 +1634,8 @@
             enablePlayerChapterStrip: cfg.enablePlayerChapterStrip !== false,
             enableSeerrReadyBadge: cfg.enableSeerrReadyBadge !== false,
             enableSeerrDiscoverRows: cfg.enableSeerrDiscoverRows !== false,
+            showHeroBadges: cfg.showHeroBadges !== false,
+            showTop10RankBadges: cfg.showTop10RankBadges !== false,
             dismissedWelcomeV1Banner: Boolean(cfg.dismissedWelcomeV1Banner),
             enableCustomClientApi: cfg.enableCustomClientApi !== false,
             visualPreset: nextVisualPreset,

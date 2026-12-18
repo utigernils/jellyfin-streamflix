@@ -168,7 +168,8 @@
                         : ((item.Type === 'Video' && activeHeroLibCt === 'homevideos') ? (activeHeroLibName || 'Video') : 'Film'))));
         var heroRank = getTop10Rank(item && item.Id);
         var brandInitial = getBrandLogoText().charAt(0) || 'S';
-        var slotSig = item.Id + ':' + kicker + ':' + (isFav ? 1 : 0) + ':' + heroRank + ':' + brandInitial + ':' + (item.UserData ? item.UserData.PlaybackPositionTicks || 0 : 0);
+        var showHeroBadges = areHeroBadgesEnabled();
+        var slotSig = item.Id + ':' + kicker + ':' + (isFav ? 1 : 0) + ':' + heroRank + ':' + brandInitial + ':' + (showHeroBadges ? 1 : 0) + ':' + (item.UserData ? item.UserData.PlaybackPositionTicks || 0 : 0);
         var slotFresh = slot.getAttribute('data-sig') !== slotSig || !slot.firstChild;
         slot.setAttribute('data-sig', slotSig);
 
@@ -181,13 +182,15 @@
         if (slotFresh) {
             slot.innerHTML = ''
                 + '<div class="streamflix-hero-content' + (itemChanged ? ' streamflix-hero-swap' : '') + '">'
-                + '  <div class="streamflix-hero-brand-row">'
-                + '    <span class="streamflix-n-badge">' + escapeHtml(brandInitial) + '</span>'
-                + '    <span class="streamflix-hero-series-tag">' + escapeHtml(kicker) + '</span>'
-                + (heroRank
-                    ? '<span class="streamflix-hero-top10-pill"><b>TOP 10</b><span>#' + heroRank + ' Today</span></span>'
-                    : (isRecentlyAdded(item) ? '<span class="streamflix-hero-new">Recently added</span>' : ''))
-                + '  </div>'
+                + (showHeroBadges
+                    ? ('  <div class="streamflix-hero-brand-row">'
+                        + '    <span class="streamflix-n-badge">' + escapeHtml(brandInitial) + '</span>'
+                        + '    <span class="streamflix-hero-series-tag">' + escapeHtml(kicker) + '</span>'
+                        + (heroRank
+                            ? '<span class="streamflix-hero-top10-pill"><b>TOP 10</b><span>#' + heroRank + ' Today</span></span>'
+                            : (isRecentlyAdded(item) ? '<span class="streamflix-hero-new">Recently added</span>' : ''))
+                        + '  </div>')
+                    : '')
                 + titleHtml
                 + '  <div class="streamflix-hero-meta-row">'
                 + (community ? '<span class="streamflix-hero-rating">' + icon('star') + escapeHtml(community) + '</span>' : '')

@@ -460,6 +460,8 @@
                         heroTrailerPreviewSeconds: Math.max(3, Math.min(30, parseInt($('#HeroTrailerPreviewSeconds').value, 10) || 6)),
                         allowHeroTrailerAudio: $('#AllowHeroTrailerAudio').checked,
                         enableRichDetailBadges: $('#EnableRichDetailBadges').checked,
+                        showHeroBadges: $('#ShowHeroBadges').checked,
+                        showTop10RankBadges: $('#ShowTop10RankBadges').checked,
                         enableSkipIntro: $('#EnableSkipIntro').checked,
                         enableHoverVideoPreviews: $('#EnableHoverVideoPreviews').checked,
                         enableCommandPalette: $('#EnableCommandPalette').checked,

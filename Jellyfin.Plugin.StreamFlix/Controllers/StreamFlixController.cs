@@ -404,6 +404,16 @@ public partial class StreamFlixController : ControllerBase
                 config.EnableSeerrDiscoverRows = request.EnableSeerrDiscoverRows.Value;
             }
 
+            if (request.ShowHeroBadges.HasValue)
+            {
+                config.ShowHeroBadges = request.ShowHeroBadges.Value;
+            }
+
+            if (request.ShowTop10RankBadges.HasValue)
+            {
+                config.ShowTop10RankBadges = request.ShowTop10RankBadges.Value;
+            }
+
             if (request.DismissedWelcomeV1Banner.HasValue)
             {
                 config.DismissedWelcomeV1Banner = request.DismissedWelcomeV1Banner.Value;
@@ -1055,6 +1065,8 @@ public partial class StreamFlixController : ControllerBase
             enablePlayerChapterStrip = config.EnablePlayerChapterStrip,
             enableSeerrReadyBadge = config.EnableSeerrReadyBadge,
             enableSeerrDiscoverRows = config.EnableSeerrDiscoverRows,
+            showHeroBadges = config.ShowHeroBadges,
+            showTop10RankBadges = config.ShowTop10RankBadges,
             enableCustomClientApi = config.EnableCustomClientApi,
             visualPreset = NormalizeVisualPreset(config.VisualPreset),
             cardDensity = NormalizeCardDensity(config.CardDensity),
@@ -1446,6 +1458,8 @@ public partial class StreamFlixController : ControllerBase
             enablePlayerChapterStrip = config.EnablePlayerChapterStrip,
             enableSeerrReadyBadge = config.EnableSeerrReadyBadge,
             enableSeerrDiscoverRows = config.EnableSeerrDiscoverRows,
+            showHeroBadges = config.ShowHeroBadges,
+            showTop10RankBadges = config.ShowTop10RankBadges,
             dismissedWelcomeV1Banner = config.DismissedWelcomeV1Banner,
             enableCustomClientApi = config.EnableCustomClientApi,
             clientApiAllowAuth = config.ClientApiAllowAuth,

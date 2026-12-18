@@ -707,6 +707,8 @@
                         $('#AllowHeroTrailerAudio').checked = cfg.allowHeroTrailerAudio !== false;
                     }
                     $('#EnableRichDetailBadges').checked = cfg.enableRichDetailBadges !== false;
+                    $('#ShowHeroBadges').checked = cfg.showHeroBadges !== false;
+                    $('#ShowTop10RankBadges').checked = cfg.showTop10RankBadges !== false;
                     $('#EnableSkipIntro').checked = cfg.enableSkipIntro !== false;
                     $('#EnableHoverVideoPreviews').checked = cfg.enableHoverVideoPreviews !== false;
                     $('#EnableCommandPalette').checked = cfg.enableCommandPalette !== false;

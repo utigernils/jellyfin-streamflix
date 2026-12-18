@@ -1343,7 +1343,7 @@
                 + '    <div class="streamflix-card-fallback">' + escapeHtml(item.Name) + '</div>'
                 + (posterUrl ? '    <img class="streamflix-poster-img" loading="lazy" src="' + escapeHtml(posterUrl) + '" alt="" data-bfx-img="fade" />' : '')
                 + (topRank
-                    ? '<span class="streamflix-top10-rank-badge" title="Ranked #' + topRank + ' in Top 10">#' + topRank + '</span>'
+                    ? (areTop10RankBadgesEnabled() ? '<span class="streamflix-top10-rank-badge" title="Ranked #' + topRank + ' in Top 10">#' + topRank + '</span>' : '')
                     : (isRecentlyAdded(item) ? '<span class="streamflix-card-flag">New</span>' : ''))
                 + (isPlayed ? '<span class="streamflix-card-watched" title="Watched">' + icon('check') + '</span>' : '')
                 + '    <div class="streamflix-card-hover-overlay">'
@@ -1417,7 +1417,7 @@
                 + '  <div class="streamflix-top10-poster">'
                 + '    <div class="streamflix-card-fallback">' + escapeHtml(item.Name) + '</div>'
                 + (posterUrl ? '    <img loading="lazy" src="' + escapeHtml(posterUrl) + '" alt="" data-bfx-img="fade" />' : '')
-                + '    <span class="streamflix-top10-rank-badge" aria-hidden="true">#' + rank + '</span>'
+                + (areTop10RankBadgesEnabled() ? '    <span class="streamflix-top10-rank-badge" aria-hidden="true">#' + rank + '</span>' : '')
                 + '    <div class="streamflix-card-hover-overlay">'
                 + '      <div class="streamflix-card-info"><div class="streamflix-card-title">' + escapeHtml(item.Name) + '</div></div>'
                 + buildCardQuickButtons(item, false)

@@ -176,11 +176,13 @@
             + '    <div class="streamflix-detail-hero" id="streamflix-modal-hero-banner"' + (backdropUrl ? ' style="background-image:url(\'' + escapeHtml(backdropUrl) + '\');"' : '') + '>'
             + '      <button type="button" class="streamflix-detail-close" id="streamflix-detail-close-btn" aria-label="Close">' + icon('close') + '</button>'
             + '      <div class="bfx-detail-hero-inner">'
-            + '        <div class="streamflix-hero-brand-row">'
-            + '          <span class="streamflix-n-badge">' + escapeHtml(brandInitial) + '</span>'
-            + '          <span class="streamflix-hero-series-tag">' + escapeHtml(typeBadge) + '</span>'
-            + (modalTopRank ? '<span class="streamflix-hero-top10-pill"><b>TOP 10</b><span>#' + modalTopRank + ' Today</span></span>' : '')
-            + '        </div>'
+            + (areHeroBadgesEnabled()
+                ? ('        <div class="streamflix-hero-brand-row">'
+                    + '          <span class="streamflix-n-badge">' + escapeHtml(brandInitial) + '</span>'
+                    + '          <span class="streamflix-hero-series-tag">' + escapeHtml(typeBadge) + '</span>'
+                    + (modalTopRank ? '<span class="streamflix-hero-top10-pill"><b>TOP 10</b><span>#' + modalTopRank + ' Today</span></span>' : '')
+                    + '        </div>')
+                : '')
             + '        <div id="streamflix-modal-title-wrap" class="streamflix-detail-title-wrap' + (modalLogoUrl ? ' has-logo' : '') + '" style="margin:0 0 ' + (episodeSubline ? '6px' : '14px') + ' 0;">'
             + (modalLogoUrl
                 ? '          <img class="streamflix-detail-logo" src="' + escapeHtml(modalLogoUrl) + '" alt="" data-bfx-logo-fallback="detail" />'

@@ -1298,6 +1298,14 @@
         return sfT('row_top10_today', { brand: getBrandName() });
     }
 
+    function areHeroBadgesEnabled() {
+        return !(state.config && state.config.showHeroBadges === false);
+    }
+
+    function areTop10RankBadgesEnabled() {
+        return !(state.config && state.config.showTop10RankBadges === false);
+    }
+
     function getTop10Rank(itemId) {
         if (!itemId || !state.hubData || !state.hubData.top10RankMap) {
             return 0;

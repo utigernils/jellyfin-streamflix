@@ -412,6 +412,10 @@ public class SaveAdminConfigRequest
 
     public bool? EnableSeerrDiscoverRows { get; set; }
 
+    public bool? ShowHeroBadges { get; set; }
+
+    public bool? ShowTop10RankBadges { get; set; }
+
     public bool? DismissedWelcomeV1Banner { get; set; }
 
     public bool? EnableCustomClientApi { get; set; }
@@ -554,6 +558,10 @@ public class ImportConfigBackupRequest
     public bool? EnableSeerrReadyBadge { get; set; }
 
     public bool? EnableSeerrDiscoverRows { get; set; }
+
+    public bool? ShowHeroBadges { get; set; }
+
+    public bool? ShowTop10RankBadges { get; set; }
 
     public bool? DismissedWelcomeV1Banner { get; set; }
 
