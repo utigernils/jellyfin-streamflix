@@ -103,7 +103,7 @@ export async function runV1HardeningAndTransparencyChecks() {
     // #32: Brand accent isolation (profile avatar color must NEVER hijack --bfx-accent) + red window header icon
     assert.doesNotMatch(combinedJs, /function applyProfileAccent[\s\S]{0,650}setProperty\('--bfx-accent'/, 'applyProfileAccent must NEVER overwrite --bfx-accent with the profile avatar color (#32)');
     assert.match(combinedJs, /root\.style\.setProperty\('--bfx-accent',\s*accentHex\)/, 'applyBrandAccentTheme must bind --bfx-accent to StreamFlix red / custom brand accent (#32)');
-    assert.match(css08, /\.bfx-cs-head-ico\s*\{[\s\S]*?rgba\(229,\s*9,\s*20,\s*0\.16\)/, 'Modal header icon tile (.bfx-cs-head-ico) must use StreamFlix red instead of sky/indigo (#32)');
+    assert.match(css08, /\.bfx-cs-head-ico\s*\{[\s\S]*?rgba\(var\(--bfx-accent-rgb\),\s*0\.16\)/, 'Modal header icon tile (.bfx-cs-head-ico) must use the StreamFlix accent instead of sky/indigo (#32)');
     // #33: Selected visual preset checkbox swatch
     assert.match(css06, /\.bfx-preset-tile\.is-active\s+\.bfx-preset-swatch\s*\{[\s\S]*?viewBox='0 0 24 24'/, 'Selected visual preset swatch must render as a StreamFlix-red checked square (#33)');
     // #34: StreamFlix modal 16.5px flex:none checkboxes

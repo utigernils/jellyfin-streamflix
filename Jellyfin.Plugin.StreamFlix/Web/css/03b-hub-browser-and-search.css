@@ -186,7 +186,7 @@
     flex: none;
     padding: 20px 24px 16px 24px;
     background:
-        radial-gradient(120% 150px at 0% 0%, rgba(229, 9, 20, 0.11) 0%, rgba(22, 23, 29, 0) 70%),
+        radial-gradient(120% 150px at 0% 0%, rgba(var(--bfx-accent-rgb), 0.11) 0%, rgba(22, 23, 29, 0) 70%),
         rgba(255, 255, 255, 0.015);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -256,7 +256,7 @@
     cursor: default;
 }
 .bfx-nav-cust-chip input {
-    accent-color: #e50914;
+    accent-color: var(--streamflix-red);
     width: 16px;
     height: 16px;
     flex-shrink: 0;

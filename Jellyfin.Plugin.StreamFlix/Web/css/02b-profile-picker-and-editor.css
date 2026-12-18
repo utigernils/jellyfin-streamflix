@@ -102,7 +102,7 @@
 .streamflix-grid-busy .streamflix-profile-tile:not(.streamflix-tile-selecting) { opacity: 0.3; filter: blur(1px); transform: scale(0.96); }
 .streamflix-grid-busy .streamflix-tile-selecting { transform: scale(1.08); }
 .streamflix-grid-busy .streamflix-tile-selecting .streamflix-profile-avatar { border-color: #fff; }
-.streamflix-reorder-btn-danger { color: #ff6b6b; border-color: rgba(229, 9, 20, 0.4); }
+.streamflix-reorder-btn-danger { color: #ff6b6b; border-color: rgba(var(--bfx-accent-rgb), 0.4); }
 
 /* Modals: animated enter/leave */
 .streamflix-modal-backdrop { animation: streamflixFadeIn 0.18s ease both; }
@@ -208,7 +208,7 @@
     flex: none;
     padding: 20px 24px 14px 24px;
     background:
-        radial-gradient(120% 150px at 0% 0%, rgba(229, 9, 20, 0.11) 0%, rgba(22, 23, 29, 0) 70%),
+        radial-gradient(120% 150px at 0% 0%, rgba(var(--bfx-accent-rgb), 0.11) 0%, rgba(22, 23, 29, 0) 70%),
         rgba(255, 255, 255, 0.015);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -461,8 +461,8 @@
 }
 @supports selector(:has(*)) {
     .streamflix-check:has(input:checked) {
-        border-color: rgba(229, 9, 20, 0.42);
-        background: rgba(229, 9, 20, 0.075);
+        border-color: rgba(var(--bfx-accent-rgb), 0.42);
+        background: rgba(var(--bfx-accent-rgb), 0.075);
     }
 }
 .streamflix-field-hint { margin-top: 6px; font-size: 12px; color: #9ca3af; line-height: 1.45; }
@@ -470,8 +470,8 @@
 .streamflix-inline-row .streamflix-input { flex: 1; min-width: 0; }
 .streamflix-form-error {
     color: #fca5a5;
-    background: rgba(229, 9, 20, 0.14);
-    border: 1px solid rgba(229, 9, 20, 0.4);
+    background: rgba(var(--bfx-accent-rgb), 0.14);
+    border: 1px solid rgba(var(--bfx-accent-rgb), 0.4);
     border-radius: 9px;
     padding: 8px 12px;
     font-size: 12.5px;
@@ -537,7 +537,7 @@
 }
 .streamflix-toast-success .streamflix-toast-icon { background: #46d369; color: #0b2e14; }
 .streamflix-toast-error .streamflix-toast-icon { background: var(--streamflix-red); }
-.streamflix-toast-error { border-color: rgba(229, 9, 20, 0.45); }
+.streamflix-toast-error { border-color: rgba(var(--bfx-accent-rgb), 0.45); }
 
 /* Hub: fade-in, skeleton loader, image fade */
 #streamflix-cinema-hub.streamflix-hub-ready > :not(.streamflix-hub-skeleton) { animation: streamflixFadeIn 0.35s ease both; }
@@ -867,8 +867,8 @@ html.bfx-no-flex-gap .streamflix-tv-auth-split > * + * {
     text-align: left;
 }
 .bfx-err-ref-card.is-highlighted {
-    border-color: rgba(229, 9, 20, 0.72);
-    background: linear-gradient(135deg, rgba(229, 9, 20, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+    border-color: rgba(var(--bfx-accent-rgb), 0.72);
+    background: linear-gradient(135deg, rgba(var(--bfx-accent-rgb), 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
 }
 .bfx-err-ref-top {
     display: flex;
@@ -890,8 +890,8 @@ html.bfx-no-flex-gap .streamflix-tv-auth-split > * + * {
     font-weight: 800;
     padding: 2px 8px;
     border-radius: 6px;
-    background: rgba(229, 9, 20, 0.2);
-    border: 1px solid rgba(229, 9, 20, 0.48);
+    background: rgba(var(--bfx-accent-rgb), 0.2);
+    border: 1px solid rgba(var(--bfx-accent-rgb), 0.48);
     color: #ffb4b8;
 }
 .bfx-err-ref-title {
@@ -1006,13 +1006,13 @@ html.bfx-no-flex-gap .streamflix-tv-auth-split > * + * {
     background: rgba(255, 255, 255, 0.07);
 }
 .bfx-cw-row.is-checked {
-    background: rgba(229, 9, 20, 0.14);
-    border-color: rgba(229, 9, 20, 0.5);
+    background: rgba(var(--bfx-accent-rgb), 0.14);
+    border-color: rgba(var(--bfx-accent-rgb), 0.5);
 }
 .bfx-cw-row input[type="checkbox"] {
     width: 17px;
     height: 17px;
-    accent-color: var(--streamflix-red, #e50914);
+    accent-color: var(--streamflix-red);
     flex: none;
 }
 .bfx-cw-thumb {

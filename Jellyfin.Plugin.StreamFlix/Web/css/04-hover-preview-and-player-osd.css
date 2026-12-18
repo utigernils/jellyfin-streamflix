@@ -144,13 +144,13 @@ body.bfx-hover-previews .streamflix-top10-card:hover:not(:focus-visible) .stream
     backdrop-filter: blur(12px);
 }
 .streamflix-ghost-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35); }
-.streamflix-wordmark { letter-spacing: 3px; text-shadow: 0 2px 14px rgba(229, 9, 20, 0.28); }
+.streamflix-wordmark { letter-spacing: 3px; text-shadow: 0 2px 14px rgba(var(--bfx-accent-rgb), 0.28); }
 .streamflix-reorder-btn { border-radius: 50%; width: 28px; height: 28px; border-color: rgba(255, 255, 255, 0.16); }
 .streamflix-reorder-btn:hover:not(:disabled) { background: #fff; border-color: #fff; color: #0a0a0a; }
 .streamflix-overlay:not([data-gate-view^="picker"]) .streamflix-netflix-wall-grid { display: none !important; }
 .streamflix-overlay:not([data-gate-view^="picker"]) .streamflix-netflix-wall-scrim {
     background:
-        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(229, 9, 20, 0.1) 0%, rgba(5, 5, 7, 0) 70%),
+        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(var(--bfx-accent-rgb), 0.1) 0%, rgba(5, 5, 7, 0) 70%),
         radial-gradient(circle at 50% 50%, rgba(12, 12, 16, 0.25) 0%, rgba(5, 5, 5, 0.96) 100%);
 }
 .streamflix-overlay[data-gate-view^="picker"] .streamflix-netflix-wall-grid {
@@ -284,16 +284,16 @@ body.streamflix-nf-player .videoOsdBottom .osdControls > .flex .sliderContainer:
     height: 7px;
     margin-top: -3.5px;
 }
-body.streamflix-nf-player .videoOsdBottom .mdl-slider-background-lower { background-color: var(--streamflix-red, #e50914) !important; }
+body.streamflix-nf-player .videoOsdBottom .mdl-slider-background-lower { background-color: var(--streamflix-red) !important; }
 body.streamflix-nf-player .videoOsdBottom .mdl-slider-background-upper { background: rgba(255, 255, 255, 0.4) !important; }
 body.streamflix-nf-player .videoOsdBottom .osdPositionSlider::-webkit-slider-thumb {
-    background: var(--streamflix-red, #e50914) !important;
+    background: var(--streamflix-red) !important;
     transform: scale(0) !important;
 }
 body.streamflix-nf-player .videoOsdBottom .sliderContainer:hover .osdPositionSlider::-webkit-slider-thumb { transform: scale(1.25) !important; }
 body.streamflix-nf-player .videoOsdBottom .osdPositionSlider:focus-visible::-webkit-slider-thumb { transform: scale(1.25) !important; }
 body.streamflix-nf-player .videoOsdBottom .osdPositionSlider::-moz-range-thumb {
-    background: var(--streamflix-red, #e50914) !important;
+    background: var(--streamflix-red) !important;
     transform: scale(0) !important;
 }
 body.streamflix-nf-player .videoOsdBottom .sliderContainer:hover .osdPositionSlider::-moz-range-thumb { transform: scale(1.25) !important; }
@@ -788,7 +788,7 @@ video.bfx-pv-video.is-playing,
     background: rgba(255, 255, 255, 0.22);
     overflow: hidden;
 }
-.bfx-pv-bar span { display: block; height: 100%; border-radius: 3px; background: var(--bfx-accent, var(--streamflix-red, #e50914)); }
+.bfx-pv-bar span { display: block; height: 100%; border-radius: 3px; background: var(--bfx-accent, var(--streamflix-red)); }
 .bfx-pv-body { padding: 14px 14px 16px; gap: 10px; cursor: pointer; }
 .bfx-pv-actions { gap: 6px; min-width: 0; }
 .bfx-pv-play {
@@ -851,8 +851,8 @@ video.bfx-pv-video.is-playing,
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    background: rgba(229, 9, 20, 0.16);
-    border: 1px solid rgba(229, 9, 20, 0.42);
+    background: rgba(var(--bfx-accent-rgb), 0.16);
+    border: 1px solid rgba(var(--bfx-accent-rgb), 0.42);
     color: #fca5a5;
 }
 .streamflix-editor-role-pill.is-kids {

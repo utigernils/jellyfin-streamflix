@@ -1354,7 +1354,7 @@
                                 var canDlEp = typeof canUserDownloadItem === 'function' && canUserDownloadItem(ep);
                                 var epWatchedLabel = epPlayed ? 'Mark episode unwatched' : 'Mark episode watched';
                                 return ''
-                                    + '<div class="streamflix-episode-row' + (epPlayed ? ' is-watched' : '') + '" tabindex="0" role="button" data-ep-id="' + escapeHtml(ep.Id) + '" style="' + (isCurrentEp ? 'background:rgba(229,9,20,0.12);border-left:3px solid #E50914;' : '') + '">'
+                                    + '<div class="streamflix-episode-row' + (epPlayed ? ' is-watched' : '') + '" tabindex="0" role="button" data-ep-id="' + escapeHtml(ep.Id) + '" style="' + (isCurrentEp ? 'background:rgba(var(--bfx-accent-rgb),0.12);border-left:3px solid var(--streamflix-red);' : '') + '">'
                                     + '  <div class="streamflix-ep-index">' + (ep.IndexNumber || (idx + 1)) + '</div>'
                                     + '  <div class="streamflix-ep-thumb">'
                                     + '    <img loading="lazy" src="' + escapeHtml(thumbUrl) + '" alt="' + escapeHtml(ep.Name) + '" data-bfx-img="fade" />'

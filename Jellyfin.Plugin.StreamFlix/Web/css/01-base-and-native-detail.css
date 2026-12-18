@@ -9,6 +9,10 @@
     --streamflix-red: #E50914;
     --streamflix-red-hover: #F40612;
     --streamflix-red-soft: rgba(229, 9, 20, 0.22);
+    --bfx-accent-rgb: 229, 9, 20;
+    --bfx-accent-light: #ec474f;
+    --bfx-accent-dark: #bc0710;
+    --bfx-accent-deep: #97060d;
     --streamflix-bg: #141414;
     --streamflix-surface: #181818;
     --streamflix-card: #1f1f1f;
@@ -19,10 +23,10 @@
 }
 
 body.bfx-active {
-    --accent: #E50914;
-    --deftraback: rgba(229, 9, 20, 0.22) !important;
-    --theme-primary-color: #E50914 !important;
-    --theme-accent-text-color: #E50914 !important;
+    --accent: var(--streamflix-red);
+    --deftraback: rgba(var(--bfx-accent-rgb), 0.22) !important;
+    --theme-primary-color: var(--streamflix-red) !important;
+    --theme-accent-text-color: var(--streamflix-red) !important;
     --theme-background-color: #141414 !important;
 }
 
@@ -273,7 +277,7 @@ body.bfx-active .MuiToolbar-root a[href="/web/#/home.html"]:not([href*="tab="]) 
     letter-spacing: 3.5px !important;
     text-transform: uppercase !important;
     color: var(--streamflix-red) !important;
-    text-shadow: 0 2px 18px rgba(229, 9, 20, 0.65) !important;
+    text-shadow: 0 2px 18px rgba(var(--bfx-accent-rgb), 0.65) !important;
     text-decoration: none !important;
     background-image: none !important;
     line-height: 1 !important;
@@ -327,7 +331,7 @@ body.bfx-active .MuiToolbar-root a[href="#/home.html"]:not([href*="tab="]) .MuiB
 #streamflix-header-profile-btn.open {
     background: rgba(34, 34, 34, 0.98) !important;
     border-color: var(--streamflix-red) !important;
-    box-shadow: 0 6px 24px rgba(229, 9, 20, 0.4) !important;
+    box-shadow: 0 6px 24px rgba(var(--bfx-accent-rgb), 0.4) !important;
 }
 
 .streamflix-header-avatar {
@@ -353,7 +357,7 @@ body.bfx-active .MuiToolbar-root a[href="#/home.html"]:not([href*="tab="]) .MuiB
     -webkit-backdrop-filter: blur(28px) !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 12px !important;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(229, 9, 20, 0.22) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(var(--bfx-accent-rgb), 0.22) !important;
     color: #fff !important;
     overflow: hidden !important;
     animation: streamflixDropdownFade 0.16s cubic-bezier(0.16, 1, 0.3, 1);
@@ -366,7 +370,7 @@ body.bfx-active .MuiToolbar-root a[href="#/home.html"]:not([href*="tab="]) .MuiB
 
 .streamflix-dd-active-header {
     padding: 14px 16px;
-    background: linear-gradient(135deg, rgba(229, 9, 20, 0.2) 0%, rgba(255, 255, 255, 0.02) 100%);
+    background: linear-gradient(135deg, rgba(var(--bfx-accent-rgb), 0.2) 0%, rgba(255, 255, 255, 0.02) 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     align-items: center;
@@ -426,7 +430,7 @@ body.bfx-active .MuiToolbar-root a[href="#/home.html"]:not([href*="tab="]) .MuiB
 }
 .streamflix-dd-item.danger { color: #ff6b6b; }
 .streamflix-dd-item.danger:hover {
-    background: rgba(229, 9, 20, 0.16);
+    background: rgba(var(--bfx-accent-rgb), 0.16);
     color: #ff8787;
 }
 
@@ -487,7 +491,7 @@ body.bfx-active #itemDetailPage:not(.hide) div#itemBackdrop:not(.hide) {
     left: 0 !important;
     z-index: 0 !important;
     background-color: #222222 !important;
-    background-image: radial-gradient(circle at 75% 25%, rgba(229, 9, 20, 0.25) 0%, rgba(24, 24, 24, 0.95) 70%);
+    background-image: radial-gradient(circle at 75% 25%, rgba(var(--bfx-accent-rgb), 0.25) 0%, rgba(24, 24, 24, 0.95) 70%);
     background-position: center 20% !important;
     background-size: cover !important;
     background-attachment: scroll !important;
@@ -842,7 +846,7 @@ html body #itemDetailPage .itemName {
 
 #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume):not(.hide):hover {
     border-color: var(--streamflix-red) !important;
-    background: rgba(229, 9, 20, 0.25) !important;
+    background: rgba(var(--bfx-accent-rgb), 0.25) !important;
     transform: scale(1.1) !important;
     color: #fff !important;
 }
@@ -1123,8 +1127,8 @@ html body #itemDetailPage .itemName {
     letter-spacing: 0.6px !important;
     padding: 5px 13px !important;
     border-radius: 6px !important;
-    background: rgba(229, 9, 20, 0.16) !important;
-    border: 1px solid rgba(229, 9, 20, 0.45) !important;
+    background: rgba(var(--bfx-accent-rgb), 0.16) !important;
+    border: 1px solid rgba(var(--bfx-accent-rgb), 0.45) !important;
     color: #ffffff !important;
     text-decoration: none !important;
     transition: all 0.15s ease !important;
@@ -1226,7 +1230,7 @@ html body #itemDetailPage .itemName {
 #itemDetailPage .listItem-withContentWrapper:hover {
     transform: translateY(-4px) scale(1.02) !important;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85) !important;
-    border-color: rgba(229, 9, 20, 0.65) !important;
+    border-color: rgba(var(--bfx-accent-rgb), 0.65) !important;
 }
 
 #itemDetailPage .listItem-content {
@@ -1313,7 +1317,7 @@ body.bfx-active .cardBox {
 
 body.bfx-active .card:hover .cardBox {
     transform: scale(1.06) translateY(-4px) !important;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9), 0 0 0 1.5px rgba(229, 9, 20, 0.7) !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9), 0 0 0 1.5px rgba(var(--bfx-accent-rgb), 0.7) !important;
     z-index: 25 !important;
 }
 
@@ -1325,7 +1329,7 @@ body.bfx-active .cardOverlayContainer {
 body.bfx-active .cardOverlayFab-primary {
     background-color: var(--streamflix-red) !important;
     color: #fff !important;
-    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.55) !important;
+    box-shadow: 0 6px 20px rgba(var(--bfx-accent-rgb), 0.55) !important;
 }
 
 body.bfx-active .dialog {
@@ -1389,7 +1393,7 @@ body.bfx-active .navMenuOption-selected {
     background: var(--streamflix-red);
     border-color: var(--streamflix-red);
     color: #fff;
-    box-shadow: 0 4px 16px rgba(229, 9, 20, 0.45);
+    box-shadow: 0 4px 16px rgba(var(--bfx-accent-rgb), 0.45);
 }
 
 .streamflix-search-box {
@@ -1411,7 +1415,7 @@ body.bfx-active .navMenuOption-selected {
 }
 .streamflix-search-input:focus {
     border-color: var(--streamflix-red);
-    box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.28);
+    box-shadow: 0 0 0 2px rgba(var(--bfx-accent-rgb), 0.28);
 }
 .streamflix-search-icon {
     position: absolute;

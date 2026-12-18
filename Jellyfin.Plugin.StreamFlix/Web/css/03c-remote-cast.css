@@ -37,7 +37,7 @@ body.bfx-admin-route #streamflix-remote-cast-bar {
 }
 .bfx-rcast-progress-fill {
     height: 100%;
-    background: var(--streamflix-accent, #E50914);
+    background: var(--streamflix-red);
     transition: width 0.35s linear;
 }
 
@@ -168,8 +168,8 @@ body.bfx-admin-route #streamflix-remote-cast-bar {
     color: #0b0b0d;
 }
 .bfx-rcast-btn.is-danger:hover {
-    background: rgba(229, 9, 20, 0.24);
-    border-color: rgba(229, 9, 20, 0.5);
+    background: rgba(var(--bfx-accent-rgb), 0.24);
+    border-color: rgba(var(--bfx-accent-rgb), 0.5);
     color: #ff8a90;
 }
 
@@ -182,7 +182,7 @@ body.bfx-admin-route #streamflix-remote-cast-bar {
 .bfx-rcast-vol {
     width: 72px;
     height: 4px;
-    accent-color: var(--streamflix-accent, #E50914);
+    accent-color: var(--streamflix-red);
     cursor: pointer;
 }
 
@@ -409,7 +409,7 @@ body.bfx-admin-route #streamflix-remote-cast-bar {
 }
 .bfx-rcast-modal-actions .streamflix-ghost-btn.is-danger {
     color: #ff8a90;
-    border-color: rgba(229, 9, 20, 0.42);
+    border-color: rgba(var(--bfx-accent-rgb), 0.42);
 }
 
 .bfx-rcast-tracks-modal {

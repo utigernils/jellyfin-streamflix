@@ -27,7 +27,7 @@
                         </div>
                     </div>
 
-                    <div class="bfx-subbox hide" id="StreamFlixWelcomeV1Banner" style="border-color:rgba(229,9,20,.42); background:linear-gradient(135deg, rgba(229,9,20,.14) 0%, rgba(20,20,28,.9) 100%); margin-bottom:14px;">
+                    <div class="bfx-subbox hide" id="StreamFlixWelcomeV1Banner" style="border-color:rgba(var(--bfx-cfg-accent-rgb, 229, 9, 20),.42); background:linear-gradient(135deg, rgba(var(--bfx-cfg-accent-rgb, 229, 9, 20),.14) 0%, rgba(20,20,28,.9) 100%); margin-bottom:14px;">
                         <div class="bfx-row" style="justify-content:space-between; align-items:center; gap:12px;">
                             <div style="flex:1; min-width:220px;">
                                 <div style="font-weight:800; font-size:1.02em; margin-bottom:3px;">✦ Welcome to StreamFlix 1.0</div>
@@ -1070,7 +1070,7 @@
                                     <div class="bfx-subbox-title" style="margin:0 0 4px;">Portable Configuration Backup &amp; Restore</div>
                                     <div class="fieldDescription" style="margin:0;">Download a clean JSON backup of your StreamFlix setup (profiles, themes, navigation &amp; Home layout), or restore one in a click — either everything or appearance/layout only.</div>
                                     <label style="display:inline-flex; align-items:center; gap:7px; margin-top:9px; font-size:.83em; cursor:pointer; opacity:.88;">
-                                        <input type="checkbox" id="StreamFlixExportIncludeSecrets" style="accent-color:#E50914;" />
+                                        <input type="checkbox" id="StreamFlixExportIncludeSecrets" style="accent-color:var(--bfx-cfg-accent, #E50914);" />
                                         <span>Include OAuth / OIDC / Seerr secrets in export (only check for private server migration)</span>
                                     </label>
                                 </div>

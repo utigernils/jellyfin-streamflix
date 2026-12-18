@@ -43,8 +43,8 @@ body.bfx-active .MuiToolbar-root a[href="/web/#/home.html"]:not([href*="tab="]) 
     font-weight: 900 !important;
     letter-spacing: 0.02em !important;
     text-shadow: none !important;
-    color: var(--streamflix-red, #e50914) !important;
-    background: linear-gradient(180deg, var(--streamflix-red-hover, #ff3b46) 0%, var(--streamflix-red, #e50914) 100%) !important;
+    color: var(--streamflix-red) !important;
+    background: linear-gradient(180deg, var(--streamflix-red-hover) 0%, var(--streamflix-red) 100%) !important;
     -webkit-background-clip: text !important;
     background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
@@ -63,7 +63,7 @@ body.bfx-active .MuiToolbar-root a[href="/web/#/home.html"]:not([href*="tab="]) 
     body.bfx-active .MuiToolbar-root a[href="#/home.html"]:not([href*="tab="]),
     body.bfx-active .MuiToolbar-root a[href="/web/#/home"]:not([href*="tab="]),
     body.bfx-active .MuiToolbar-root a[href="/web/#/home.html"]:not([href*="tab="]) {
-        background: linear-gradient(180deg, var(--streamflix-red-hover, #ff3b46) 0%, var(--streamflix-red, #e50914) 72%, color-mix(in srgb, var(--streamflix-red, #e50914) 72%, #000) 100%) !important;
+        background: linear-gradient(180deg, var(--streamflix-red-hover) 0%, var(--streamflix-red) 72%, color-mix(in srgb, var(--streamflix-red) 72%, #000) 100%) !important;
         -webkit-background-clip: text !important;
         background-clip: text !important;
     }
@@ -287,9 +287,9 @@ video.bfx-modal-trailer-video {
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    background: rgba(229, 9, 20, 0.18);
+    background: rgba(var(--bfx-accent-rgb), 0.18);
     color: #ff6b73;
-    border: 1px solid rgba(229, 9, 20, 0.4);
+    border: 1px solid rgba(var(--bfx-accent-rgb), 0.4);
     padding: 1px 6px;
     border-radius: 999px;
 }
@@ -432,7 +432,7 @@ video.bfx-modal-trailer-video {
 }
 .streamflix-dd-item.danger { color: #ff7a80; }
 .streamflix-dd-item.danger .bfx-dd-ico { background: transparent; color: #ff7a80; }
-.streamflix-dd-item.danger:hover { background: rgba(229, 9, 20, 0.12); color: #ff9aa0; }
+.streamflix-dd-item.danger:hover { background: rgba(var(--bfx-accent-rgb), 0.12); color: #ff9aa0; }
 .bfx-switch {
     position: relative;
     width: 36px;
@@ -656,8 +656,8 @@ video.bfx-modal-trailer-video {
     justify-content: center;
     font-size: 12px;
     letter-spacing: 0;
-    background: linear-gradient(180deg, #ff2a36 0%, #c4070f 100%);
-    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.35);
+    background: linear-gradient(180deg, var(--streamflix-red-hover) 0%, var(--bfx-accent-dark) 100%);
+    box-shadow: 0 4px 12px rgba(var(--bfx-accent-rgb), 0.35);
 }
 .streamflix-hero-series-tag {
     font-size: 12px;

@@ -156,7 +156,7 @@
                 + '<div style="text-align:center;padding:4px 0 8px;">'
                 + '  <h2 class="streamflix-modal-title" style="margin:0 0 8px;">Approve TV / Device Sign-In?</h2>'
                 + '  <p class="streamflix-modal-sub" style="margin:0 0 14px;">Only approve if you are looking at this exact pairing code on your TV or device right now:</p>'
-                + '  <div style="display:inline-block;padding:10px 20px;border-radius:10px;background:rgba(229,9,20,0.14);border:1px solid rgba(229,9,20,0.45);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:24px;font-weight:800;letter-spacing:0.14em;color:#fff;margin-bottom:14px;">' + safeCode + '</div>'
+                + '  <div style="display:inline-block;padding:10px 20px;border-radius:10px;background:rgba(var(--bfx-accent-rgb), 0.14);border:1px solid rgba(var(--bfx-accent-rgb), 0.45);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:24px;font-weight:800;letter-spacing:0.14em;color:#fff;margin-bottom:14px;">' + safeCode + '</div>'
                 + '  <div id="bfx-tvpair-confirm-err" class="streamflix-pin-error" aria-live="assertive"></div>'
                 + '</div>'
                 + '<div class="streamflix-modal-actions" style="justify-content:space-between;margin-top:12px;">'

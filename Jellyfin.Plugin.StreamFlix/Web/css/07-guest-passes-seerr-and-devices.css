@@ -125,8 +125,8 @@
     gap: 20px;
     padding: 18px;
     border-radius: 14px;
-    background: linear-gradient(135deg, rgba(229, 9, 20, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
-    border: 1px solid rgba(229, 9, 20, 0.4);
+    background: linear-gradient(135deg, rgba(var(--bfx-accent-rgb), 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+    border: 1px solid rgba(var(--bfx-accent-rgb), 0.4);
     margin-bottom: 18px;
     box-sizing: border-box;
     max-width: 100%;
@@ -1197,11 +1197,11 @@ html.layout-desktop .bfx-gp-phone-share-inline {
 }
 @keyframes bfxSpotlightPulse {
     0% {
-        box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.55), 0 18px 40px rgba(0, 0, 0, 0.45);
-        border-color: rgba(229, 9, 20, 0.78);
+        box-shadow: 0 0 0 0 rgba(var(--bfx-accent-rgb), 0.55), 0 18px 40px rgba(0, 0, 0, 0.45);
+        border-color: rgba(var(--bfx-accent-rgb), 0.78);
     }
     100% {
-        box-shadow: 0 0 0 10px rgba(229, 9, 20, 0), 0 18px 40px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 0 0 10px rgba(var(--bfx-accent-rgb), 0), 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 }
 .bfx-gp-spotlight.is-pulse {
@@ -1422,8 +1422,8 @@ html.layout-desktop .bfx-gp-phone-share-inline {
     font-size: 24px;
     letter-spacing: 3.5px;
     text-transform: uppercase;
-    color: var(--streamflix-red, #e50914) !important;
-    text-shadow: 0 2px 18px rgba(229, 9, 20, 0.6);
+    color: var(--streamflix-red) !important;
+    text-shadow: 0 2px 18px rgba(var(--bfx-accent-rgb), 0.6);
     text-decoration: none !important;
     line-height: 1;
     padding: 5px 8px;

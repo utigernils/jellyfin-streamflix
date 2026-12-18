@@ -16,7 +16,7 @@ body.bfx-active.bfx-settings-route #bfx-fixed-corner-brand {
 }
 
 html:not(.bfx-in-video):not(.transparentDocument):not(.backgroundContainer-transparent):not(.bfx-native-exo-playing) body.bfx-settings-route:not(.streamflix-in-video-player):not(.bfx-native-exo-playing) {
-    background-image: radial-gradient(ellipse 85% 420px at 50% 0%, rgba(229, 9, 20, 0.085) 0%, rgba(20, 20, 20, 0) 72%);
+    background-image: radial-gradient(ellipse 85% 420px at 50% 0%, rgba(var(--bfx-accent-rgb), 0.085) 0%, rgba(20, 20, 20, 0) 72%);
     background-attachment: fixed;
 }
 
@@ -220,8 +220,8 @@ body.bfx-settings-route .bfx-prefs-subpage-enhanced form {
     height: 11px;
 }
 .bfx-prefs-badge.is-admin {
-    background: rgba(229, 9, 20, 0.2);
-    border: 1px solid rgba(229, 9, 20, 0.45);
+    background: rgba(var(--bfx-accent-rgb), 0.2);
+    border: 1px solid rgba(var(--bfx-accent-rgb), 0.45);
     color: #fca5a5;
 }
 .bfx-prefs-badge.is-kids {
@@ -413,8 +413,8 @@ body.bfx-settings-route .bfx-prefs-subpage-enhanced form {
     flex-shrink: 0;
 }
 .bfx-prefs-feature-ico.is-brand {
-    background: rgba(229, 9, 20, 0.14);
-    border-color: rgba(229, 9, 20, 0.3);
+    background: rgba(var(--bfx-accent-rgb), 0.14);
+    border-color: rgba(var(--bfx-accent-rgb), 0.3);
     color: #fca5a5;
 }
 .bfx-prefs-feature-ico svg {
@@ -652,8 +652,8 @@ body.bfx-settings-route .bfx-prefs-subpage-enhanced form {
     width: 46px;
     height: 46px;
     border-radius: 13px;
-    background: rgba(229, 9, 20, 0.16);
-    border: 1px solid rgba(229, 9, 20, 0.36);
+    background: rgba(var(--bfx-accent-rgb), 0.16);
+    border: 1px solid rgba(var(--bfx-accent-rgb), 0.36);
     color: #f87171;
     display: flex;
     align-items: center;
@@ -721,9 +721,9 @@ body.bfx-settings-route .bfx-prefs-subpage-enhanced form {
     color: #ffffff !important;
 }
 .bfx-prefs-tab.is-active {
-    background: var(--streamflix-red, #e50914);
+    background: var(--streamflix-red);
     color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(229, 9, 20, 0.4);
+    box-shadow: 0 4px 14px rgba(var(--bfx-accent-rgb), 0.4);
 }
 
 /* ---------- Subpage Native Form Cards, Non-Overlapping Labels & Controls ---------- */
@@ -883,8 +883,8 @@ body.bfx-settings-subpage .selectArrowContainer {
 body.bfx-settings-subpage input.emby-input:focus,
 body.bfx-settings-subpage textarea.emby-textarea:focus,
 body.bfx-settings-subpage select.emby-select:focus {
-    border-color: var(--streamflix-red, #e50914) !important;
-    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.24) !important;
+    border-color: var(--streamflix-red) !important;
+    box-shadow: 0 0 0 3px rgba(var(--bfx-accent-rgb), 0.24) !important;
     outline: none !important;
 }
 
@@ -916,8 +916,8 @@ body.bfx-active:not(.streamflix-in-video-player) .emby-checkbox-label:not(.hide)
     line-height: 1 !important;
 }
 body.bfx-active:not(.streamflix-in-video-player) .emby-checkbox-label:not(.hide) > .emby-checkbox:checked + span + .checkboxOutline {
-    background: var(--streamflix-red, #e50914) !important;
-    border-color: var(--streamflix-red, #e50914) !important;
+    background: var(--streamflix-red) !important;
+    border-color: var(--streamflix-red) !important;
     border-radius: 2px !important;
 }
 body.bfx-active:not(.streamflix-in-video-player) .emby-checkbox-label:not(.hide) > .emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-checked {
@@ -1122,8 +1122,8 @@ body.bfx-settings-subpage .userPreferencesPage form .MuiOutlinedInput-notchedOut
 body.bfx-settings-subpage .userPreferencesPage form .MuiFilledInput-root.Mui-focused,
 body.bfx-settings-subpage .userPreferencesPage form .MuiOutlinedInput-root.Mui-focused,
 body.bfx-settings-subpage #displayPreferencesPage form .MuiInputBase-root.Mui-focused {
-    border-color: var(--streamflix-red, #e50914) !important;
-    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.24) !important;
+    border-color: var(--streamflix-red) !important;
+    box-shadow: 0 0 0 3px rgba(var(--bfx-accent-rgb), 0.24) !important;
 }
 body.bfx-settings-subpage .userPreferencesPage form .MuiInputBase-input,
 body.bfx-settings-subpage .userPreferencesPage form .MuiFilledInput-input,
@@ -1166,7 +1166,7 @@ body.bfx-settings-subpage .userPreferencesPage form .MuiCheckbox-root {
     color: rgba(255, 255, 255, 0.5) !important;
 }
 body.bfx-settings-subpage .userPreferencesPage form .MuiCheckbox-root.Mui-checked {
-    color: var(--streamflix-red, #e50914) !important;
+    color: var(--streamflix-red) !important;
 }
 body.bfx-settings-subpage .userPreferencesPage form .MuiFormControlLabel-label {
     font-size: 14px !important;
@@ -1196,7 +1196,7 @@ body.bfx-settings-subpage .userPreferencesPage form .MuiLink-root:hover {
 body.bfx-settings-subpage .userPreferencesPage form button.MuiButton-root[type="submit"] {
     width: 100% !important;
     margin: 4px 0 0 0 !important;
-    background: linear-gradient(135deg, #e50914 0%, #b80710 100%) !important;
+    background: linear-gradient(135deg, var(--streamflix-red) 0%, var(--bfx-accent-dark) 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 11px !important;
     color: #ffffff !important;
@@ -1205,7 +1205,7 @@ body.bfx-settings-subpage .userPreferencesPage form button.MuiButton-root[type="
     font-weight: 800 !important;
     letter-spacing: 0.2px !important;
     text-transform: none !important;
-    box-shadow: 0 10px 26px rgba(229, 9, 20, 0.34) !important;
+    box-shadow: 0 10px 26px rgba(var(--bfx-accent-rgb), 0.34) !important;
     transition: transform 0.16s ease, filter 0.16s ease !important;
 }
 body.bfx-settings-subpage .userPreferencesPage form button.MuiButton-root[type="submit"]:hover {
@@ -1221,7 +1221,7 @@ body.bfx-settings-subpage .MuiPopover-root .MuiMenu-paper {
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65) !important;
 }
 body.bfx-settings-subpage .MuiPopover-root .MuiMenuItem-root.Mui-selected {
-    background-color: rgba(229, 9, 20, 0.22) !important;
+    background-color: rgba(var(--bfx-accent-rgb), 0.22) !important;
     color: #ffffff !important;
     font-weight: 700 !important;
 }
@@ -1268,7 +1268,7 @@ body.bfx-settings-subpage button.raised:not(.button-submit):not(.hide):hover {
 
 body.bfx-settings-subpage .button-submit:not(.hide),
 body.bfx-settings-subpage button.raised.button-submit:not(.hide) {
-    background: linear-gradient(135deg, #e50914 0%, #b80710 100%) !important;
+    background: linear-gradient(135deg, var(--streamflix-red) 0%, var(--bfx-accent-dark) 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 11px !important;
     color: #ffffff !important;
@@ -1276,7 +1276,7 @@ body.bfx-settings-subpage button.raised.button-submit:not(.hide) {
     font-size: 15px !important;
     font-weight: 800 !important;
     letter-spacing: 0.2px !important;
-    box-shadow: 0 10px 26px rgba(229, 9, 20, 0.34) !important;
+    box-shadow: 0 10px 26px rgba(var(--bfx-accent-rgb), 0.34) !important;
     transition: transform 0.16s ease, filter 0.16s ease !important;
 }
 body.bfx-settings-subpage .button-submit:not(.hide):hover {
@@ -1311,8 +1311,8 @@ body.bfx-settings-route button:focus-visible {
     width: 46px;
     height: 46px;
     border-radius: 14px;
-    background: rgba(229, 9, 20, 0.16);
-    border: 1px solid rgba(229, 9, 20, 0.36);
+    background: rgba(var(--bfx-accent-rgb), 0.16);
+    border: 1px solid rgba(var(--bfx-accent-rgb), 0.36);
     color: #f87171;
     display: flex;
     align-items: center;
@@ -1387,8 +1387,8 @@ body.bfx-settings-route button:focus-visible {
     height: 18px;
 }
 .bfx-cs-row-ico.is-brand {
-    background: rgba(229, 9, 20, 0.14);
-    border-color: rgba(229, 9, 20, 0.3);
+    background: rgba(var(--bfx-accent-rgb), 0.14);
+    border-color: rgba(var(--bfx-accent-rgb), 0.3);
     color: #fca5a5;
 }
 .bfx-cs-row-ico.is-play,
@@ -1586,7 +1586,7 @@ body.bfx-server-select-route .addServerForm {
     box-sizing: border-box !important;
 }
 body.bfx-server-select-route .addServerForm .button-submit {
-    background: linear-gradient(135deg, #e50914 0%, #b80710 100%) !important;
+    background: linear-gradient(135deg, var(--streamflix-red) 0%, var(--bfx-accent-dark) 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 11px !important;
     color: #ffffff !important;

@@ -202,7 +202,7 @@
         Person: 'PERSON', MusicArtist: 'ARTIST', MusicAlbum: 'ALBUM', Audio: 'AUDIO', Playlist: 'PLAYLIST',
         Program: 'PROGRAM', TvChannel: 'LIVE TV', Recording: 'RECORDING', Book: 'BOOK', Trailer: 'TRAILER', MusicVideo: 'MUSIC VIDEO'
     };
-    var DETAIL_BACKDROP_FALLBACK = 'radial-gradient(circle at 75% 25%, rgba(229, 9, 20, 0.25) 0%, rgba(24, 24, 24, 0.95) 70%)';
+    var DETAIL_BACKDROP_FALLBACK = 'radial-gradient(circle at 75% 25%, rgba(var(--bfx-accent-rgb), 0.25) 0%, rgba(24, 24, 24, 0.95) 70%)';
 
     // Only confirmed widescreen artwork may replace the #itemBackdrop gradient (no portrait Person/Book headshots or 404 Primary fallbacks)
     function itemHasWidescreenArt(item) {

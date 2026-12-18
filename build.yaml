@@ -1,7 +1,7 @@
 ---
 name: "StreamFlix"
 guid: "7cc1a505-91f6-4661-b4f9-7eee8be33b19"
-version: "1.0.2.2"
+version: "1.0.2.3"
 targetAbi: "12.0.0.0"
 framework: "net10.0"
 owner: "StreamFlix"
@@ -21,6 +21,7 @@ imageUrl: "https://raw.githubusercontent.com/streamflix-dev/jellyfin-streamflix/
 artifacts:
   - "Jellyfin.Plugin.StreamFlix.dll"
 changelog: >
+  - Custom accent color now applies to every StreamFlix and Jellyfin accent element, including the admin page
   - StreamFlix v1.0.2.2 (fork): Added ShowHeroBadges and ShowTop10RankBadges admin settings to hide the Hero/Detail badge row and the #n Top 10 poster badges.
   - StreamFlix v1.0.2.1 (Seerr Discover fork): Added Seerr Discover home rows (Trending Now, Popular Movies to Request, Popular Series to Request) with 1-click movie requests and season requests for series, an admin toggle (EnableSeerrDiscoverRows), per-profile row visibility/order, and Kids/Guest permission gates.
   - StreamFlix v1.0.2 (1.0.2.0): Fixed Jellyfin 10.10.x binary ABI compatibility (AuthenticationResult.SessionInfo, BaseItem.IsVisible, and IUserDataManager.SaveUserData) in the jf109 package; scoped profile switcher artwork and API responses to user library and parental permissions (#54) and fixed profile photo upload logout loops, HMAC avatar auth, and native detail page card/track layout (#53); added LG webOS and Smart TV HTTPS iframe support, dedicated TV Sign-In Gate with opt-in Quick Connect (AllowTvQuickConnect) and automatic QR tab closing, video playback transparency across all presets/iOS/webOS, and TV overscan/clock fixes; added unified Jellyfin Media Player and multi-server switching with serverId credential isolation and QtWebEngine/non-admin Settings polish; overhauled Watch Together Guest Passes with a single universal combo QR, auto-provisioned hidden external Guest account, direct auto-join, Lobby initial title selection, and 2-hour idle / active-movie extension / immediate post-movie teardown; added Jellyfin MPV Shim and remote casting compatibility, admin Add to collection management, SF-HC-11 empty-password detection and 1-click randomization, hybrid laptop hover previews, mobile UI declutter fixes, 1:1 SF-* error-code parity, CodeQL security remediations, and modularized client/server/test files.

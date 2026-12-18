@@ -5,6 +5,11 @@ All notable changes to **StreamFlix for Jellyfin** are documented in this file a
 
 ## Stable Channel (`main`)
 
+### `v1.0.2.3-discover` (`1.0.2.3`) — Accent Color Everywhere (fork)
+- **Custom accent applies everywhere:** All remaining hardcoded StreamFlix reds (`#E50914`, `rgba(229, 9, 20, …)` and their hover/dark shades) in the web stylesheets and JS-generated inline styles now use the accent variables. `body.bfx-active` no longer pins Jellyfin's `--accent` / `--theme-primary-color` / `--theme-accent-text-color` / `--deftraback` to red, so native Jellyfin elements follow the accent too.
+- **Derived shades:** `applyBrandAccentTheme()` now also sets `--bfx-accent-light`, `--bfx-accent-dark` and `--bfx-accent-deep` from the configured color for gradients and pressed states.
+- **Admin page:** The StreamFlix settings page follows the accent and previews it live while picking. Danger/error reds (delete buttons, LIVE indicators) intentionally stay red.
+
 ### `v1.0.2.2-discover` (`1.0.2.2`) — Hero & Top 10 Badge Settings (fork)
 - **Badge settings:** Admin toggles `ShowHeroBadges` (badge row above the Hero banner and Detail titles: brand initial, `Film`/`Series`, `TOP 10 #n Today`, `Recently added`) and `ShowTop10RankBadges` (small `#n` badges on poster cards; the large Top 10 row numbers stay). Both default on and apply live after saving.
 

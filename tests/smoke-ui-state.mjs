@@ -5,6 +5,7 @@ import { runV1HardeningAndTransparencyChecks } from './smoke/04-v1-hardening-and
 import { runIssuesAndPolishChecks } from './smoke/05-issues-53-54-cast-and-polish.mjs';
 import { runSeerrDiscoverRowChecks } from './smoke/06-seerr-discover-rows.mjs';
 import { runHeroAndRankBadgeChecks } from './smoke/07-hero-and-rank-badges.mjs';
+import { runAccentColorChecks } from './smoke/08-accent-colors.mjs';
 
 runBundleAndCssChecks();
 await runSessionAndGateChecks();
@@ -13,5 +14,6 @@ await runV1HardeningAndTransparencyChecks();
 await runIssuesAndPolishChecks();
 await runSeerrDiscoverRowChecks();
 await runHeroAndRankBadgeChecks();
+runAccentColorChecks();
 
 console.log('ALL STREAMFLIX SMOKE CHECKS PASSED!');

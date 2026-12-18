@@ -282,9 +282,9 @@ html.bfx-no-flex-gap .bfx-sp-mobile-list > * + * {
 }
 
 .bfx-ltv-live-pill {
-    background: rgba(229, 9, 20, 0.92);
+    background: rgba(var(--bfx-accent-rgb), 0.92);
     color: #ffffff;
-    box-shadow: 0 2px 10px rgba(229, 9, 20, 0.4);
+    box-shadow: 0 2px 10px rgba(var(--bfx-accent-rgb), 0.4);
 }
 
 .bfx-ltv-live-pill.is-lg {
@@ -576,8 +576,8 @@ body.bfx-phone-mode .bfx-ltv-quick-actions {
 }
 
 .bfx-ltv-sched-row.is-airing {
-    background: rgba(229, 9, 20, 0.11);
-    border-color: rgba(229, 9, 20, 0.36);
+    background: rgba(var(--bfx-accent-rgb), 0.11);
+    border-color: rgba(var(--bfx-accent-rgb), 0.36);
 }
 
 .bfx-ltv-sched-time {
@@ -775,8 +775,8 @@ body.bfx-phone-mode .bfx-livetv-return-btn {
 }
 
 .bfx-epg-step-btn.is-now {
-    background: rgba(229, 9, 20, 0.2) !important;
-    border-color: rgba(229, 9, 20, 0.52) !important;
+    background: rgba(var(--bfx-accent-rgb), 0.2) !important;
+    border-color: rgba(var(--bfx-accent-rgb), 0.52) !important;
     color: #fecaca !important;
 }
 
@@ -854,14 +854,14 @@ body.bfx-phone-mode .bfx-livetv-return-btn {
 }
 
 .bfx-epg-now-head span {
-    background: var(--streamflix-red, #e50914);
+    background: var(--streamflix-red);
     color: #ffffff;
     font-size: 9.5px;
     font-weight: 850;
     letter-spacing: 0.06em;
     padding: 2px 6px;
     border-radius: 999px;
-    box-shadow: 0 2px 8px rgba(229, 9, 20, 0.55);
+    box-shadow: 0 2px 8px rgba(var(--bfx-accent-rgb), 0.55);
 }
 
 .bfx-epg-row {
@@ -969,8 +969,8 @@ body.bfx-phone-mode .bfx-livetv-return-btn {
     top: 0;
     bottom: 0;
     width: 2px;
-    background: var(--streamflix-red, #e50914);
-    box-shadow: 0 0 8px rgba(229, 9, 20, 0.75);
+    background: var(--streamflix-red);
+    box-shadow: 0 0 8px rgba(var(--bfx-accent-rgb), 0.75);
     z-index: 3;
     pointer-events: none;
 }
@@ -1008,8 +1008,8 @@ body.bfx-phone-mode .bfx-livetv-return-btn {
 }
 
 .bfx-epg-prog.is-airing {
-    background: linear-gradient(90deg, rgba(229, 9, 20, 0.22) 0%, rgba(255, 255, 255, 0.07) 100%);
-    border-color: rgba(229, 9, 20, 0.45);
+    background: linear-gradient(90deg, rgba(var(--bfx-accent-rgb), 0.22) 0%, rgba(255, 255, 255, 0.07) 100%);
+    border-color: rgba(var(--bfx-accent-rgb), 0.45);
 }
 
 .bfx-epg-prog.has-timer {
@@ -1068,10 +1068,10 @@ body.bfx-phone-mode .bfx-livetv-return-btn {
 }
 
 .bfx-dvr-record-btn.is-recording {
-    background: rgba(229, 9, 20, 0.2) !important;
+    background: rgba(var(--bfx-accent-rgb), 0.2) !important;
     border-color: rgba(239, 68, 68, 0.62) !important;
     color: #fecaca !important;
-    box-shadow: 0 0 14px rgba(229, 9, 20, 0.24);
+    box-shadow: 0 0 14px rgba(var(--bfx-accent-rgb), 0.24);
 }
 
 .bfx-sched-rec-btn {
@@ -1118,7 +1118,7 @@ body.bfx-phone-mode .bfx-livetv-return-btn {
 }
 
 .bfx-home-row-cust-lbl input[type="checkbox"] {
-    accent-color: var(--streamflix-red, #e50914);
+    accent-color: var(--streamflix-red);
     width: 16px;
     height: 16px;
     cursor: pointer;

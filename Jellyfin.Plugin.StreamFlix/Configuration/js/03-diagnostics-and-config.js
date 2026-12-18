@@ -140,6 +140,18 @@
                         ? ('#' + clean[1] + clean[1] + clean[2] + clean[2] + clean[3] + clean[3]).toLowerCase()
                         : clean.toLowerCase();
                     $('#StreamFlixConfigLogo').style.background = clean;
+                    // Preview the accent across the whole admin page (tabs, buttons, checkboxes, badges)
+                    var fullHex = clean.length === 4
+                        ? ('#' + clean[1] + clean[1] + clean[2] + clean[2] + clean[3] + clean[3])
+                        : clean;
+                    var rgbParts = [1, 3, 5].map(function (i) { return parseInt(fullHex.substr(i, 2), 16) || 0; });
+                    var darkHex = '#' + rgbParts.map(function (v) { return ('0' + Math.round(v * 0.82).toString(16)).slice(-2); }).join('');
+                    var cfgRootStyle = document.documentElement && document.documentElement.style;
+                    if (cfgRootStyle && typeof cfgRootStyle.setProperty === 'function') {
+                        cfgRootStyle.setProperty('--bfx-cfg-accent', fullHex);
+                        cfgRootStyle.setProperty('--bfx-cfg-accent-rgb', rgbParts.join(', '));
+                        cfgRootStyle.setProperty('--bfx-cfg-accent-dark', darkHex);
+                    }
                     Array.prototype.forEach.call(page.querySelectorAll('[data-accent-preset]'), function (sw) {
                         sw.classList.toggle('is-selected', String(sw.getAttribute('data-accent-preset') || '').toLowerCase() === clean.toLowerCase());
                     });

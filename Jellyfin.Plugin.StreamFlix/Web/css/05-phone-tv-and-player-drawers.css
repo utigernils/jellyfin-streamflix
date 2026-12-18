@@ -629,7 +629,7 @@ body.bfx-tv-mode .streamflix-top10-card:focus .streamflix-top10-poster,
 body.bfx-dpad-nav .streamflix-poster-card:focus .streamflix-poster-img-wrap,
 body.bfx-dpad-nav .streamflix-wide-card:focus .streamflix-wide-img-wrap,
 body.bfx-dpad-nav .streamflix-top10-card:focus .streamflix-top10-poster {
-    box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px rgba(229, 9, 20, 0.42), 0 18px 40px rgba(0, 0, 0, 0.78) !important;
+    box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px rgba(var(--bfx-accent-rgb), 0.42), 0 18px 40px rgba(0, 0, 0, 0.78) !important;
 }
 body.bfx-tv-mode .streamflix-poster-card:focus .streamflix-card-hover-overlay,
 body.bfx-tv-mode .streamflix-top10-card:focus .streamflix-card-hover-overlay,
@@ -645,7 +645,7 @@ body.bfx-dpad-nav .streamflix-profile-tile:focus {
 }
 body.bfx-tv-mode .streamflix-profile-tile:focus .streamflix-profile-avatar,
 body.bfx-dpad-nav .streamflix-profile-tile:focus .streamflix-profile-avatar {
-    box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px rgba(229, 9, 20, 0.4), 0 20px 44px rgba(0, 0, 0, 0.8) !important;
+    box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px rgba(var(--bfx-accent-rgb), 0.4), 0 20px 44px rgba(0, 0, 0, 0.8) !important;
 }
 body.bfx-tv-mode .streamflix-profile-tile:focus .streamflix-profile-name,
 body.bfx-dpad-nav .streamflix-profile-tile:focus .streamflix-profile-name {
@@ -667,8 +667,8 @@ body.bfx-dpad-nav select:focus {
 /* ---------- Remove from Continue Watching (×) & 5-Second Undo Toast ---------- */
 .streamflix-qbtn-remove-resume:hover,
 .bfx-pv-remove:hover {
-    background: rgba(229, 9, 20, 0.88) !important;
-    border-color: rgba(229, 9, 20, 0.98) !important;
+    background: rgba(var(--bfx-accent-rgb), 0.88) !important;
+    border-color: rgba(var(--bfx-accent-rgb), 0.98) !important;
     color: #ffffff !important;
 }
 @media (hover: none) and (pointer: coarse) {
@@ -753,7 +753,7 @@ body.bfx-dpad-nav select:focus {
     right: 0;
     bottom: 0;
     height: 3px;
-    background: var(--bfx-accent, var(--streamflix-red, #e50914));
+    background: var(--bfx-accent, var(--streamflix-red));
     transform-origin: left center;
     animation: bfxToastCountdown var(--bfx-toast-ms, 5000ms) linear forwards;
 }
@@ -797,7 +797,7 @@ body.streamflix-nf-player .videoOsdBottom .buttons .streamflix-osd-custom-btn.is
     height: 5px;
     margin-left: -2.5px;
     border-radius: 50%;
-    background: var(--streamflix-red, #e50914);
+    background: var(--streamflix-red);
 }
 @media (max-width: 600px) {
     body.streamflix-nf-player .videoOsdBottom .buttons .streamflix-osd-custom-btn .bfx-icon {
@@ -872,7 +872,7 @@ html.layout-tv body.streamflix-nf-player .videoOsdBottom .buttons .streamflix-os
     font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--streamflix-red, #e50914);
+    color: var(--streamflix-red);
     margin-bottom: 3px;
 }
 .bfx-osd-drawer-title {
@@ -986,8 +986,8 @@ html.layout-tv body.streamflix-nf-player .videoOsdBottom .buttons .streamflix-os
     outline: none;
 }
 .bfx-osd-ep-card.is-current {
-    background: rgba(229, 9, 20, 0.14);
-    border-color: rgba(229, 9, 20, 0.55);
+    background: rgba(var(--bfx-accent-rgb), 0.14);
+    border-color: rgba(var(--bfx-accent-rgb), 0.55);
 }
 .bfx-osd-ep-thumb {
     position: relative;
@@ -1013,7 +1013,7 @@ html.layout-tv body.streamflix-nf-player .videoOsdBottom .buttons .streamflix-os
     bottom: 6px;
     padding: 2px 7px;
     border-radius: 5px;
-    background: var(--streamflix-red, #e50914);
+    background: var(--streamflix-red);
     color: #ffffff;
     font-size: 10px;
     font-weight: 800;
@@ -1073,7 +1073,7 @@ html.layout-tv body.streamflix-nf-player .videoOsdBottom .buttons .streamflix-os
 .bfx-osd-ep-bar i {
     display: block;
     height: 100%;
-    background: var(--streamflix-red, #e50914);
+    background: var(--streamflix-red);
 }
 .bfx-osd-ep-body {
     flex: 1 1 auto;
@@ -1588,7 +1588,7 @@ body.streamflix-nf-player.bfx-skip-pill-enabled .skipbutton {
     right: 0;
     bottom: 0;
     left: 0;
-    background: linear-gradient(90deg, rgba(229, 9, 20, 0.32) 0%, rgba(255, 255, 255, 0.18) 100%);
+    background: linear-gradient(90deg, rgba(var(--bfx-accent-rgb), 0.32) 0%, rgba(255, 255, 255, 0.18) 100%);
     transform-origin: left center;
     transition: transform 0.3s linear;
     pointer-events: none;
@@ -1762,7 +1762,7 @@ body.bfx-phone-mode .bfx-miniplayer {
     width: 100%;
     height: 6px;
     margin: 0;
-    accent-color: var(--streamflix-accent, #E50914);
+    accent-color: var(--streamflix-red);
     cursor: pointer;
 }
 .bfx-mp-inner {
@@ -2010,7 +2010,7 @@ body.bfx-phone-mode .bfx-miniplayer {
     transition: background 0.15s ease, color 0.15s ease;
 }
 .bfx-osd-mode-pill.is-on {
-    background: var(--bfx-accent, var(--streamflix-red, #e50914));
+    background: var(--bfx-accent, var(--streamflix-red));
     border-color: transparent;
     color: #ffffff;
 }
