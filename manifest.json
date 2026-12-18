@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "guid": "7cc1a505-91f6-4661-b4f9-7eee8be33b19",
+    "name": "StreamFlix",
+    "overview": "Netflix-style UI, Household Profiles, Guest Passes, Seerr Requests & Seerr Discover Rows for Jellyfin",
+    "description": "Transforms Jellyfin Web into StreamFlix: a zero-flash cinema UI with Google/OIDC/QR sign-in, real Jellyfin user profiles with custom photo avatars, Kids Mode with bedtime enforcement, synchronized Watch Together, temporary QR Guest Passes, Skip Intro & Credits, keyless Seerr requests, and a toggleable Custom Client REST API (/StreamFlix/Api/v1).",
+    "owner": "StreamFlix",
+    "category": "General",
+    "imageUrl": "https://raw.githubusercontent.com/utigernils/jellyfin-streamflix/main/Jellyfin.Plugin.StreamFlix/thumb.png",
+    "versions": [
+      {
+        "version": "1.0.2.1",
+        "changelog": "Build for Jellyfin 12.x (.NET 10).\n\n- **Seerr Discover Rows (fork):** The home screen now shows Seerr's Trending, Popular Movies and Popular Series lists as rows, including titles that are not in the library yet. Movies can be requested with one click, series open the season picker; titles that are already available are hidden.\n- **Controls:** Admin toggle `EnableSeerrDiscoverRows` (Plugin settings → Seerr), and the rows `seerrtrending`, `seerrmovies` and `seerrtv` can be hidden or reordered per profile like any other home row. Kids and Guest Pass permission gates from the Seerr settings apply.\n- Based on StreamFlix v1.0.2 (1.0.2.0).",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.1-discover/Jellyfin.Plugin.StreamFlix_1.0.2.1_12.0.0.zip",
+        "checksum": "96e02788777e318cd077ea2ebec5bb2c",
+        "timestamp": "2026-12-18T16:51:14Z"
+      },
+      {
+        "version": "1.0.2.1",
+        "changelog": "Build for Jellyfin 10.11.x (.NET 9).\n\n- **Seerr Discover Rows (fork):** The home screen now shows Seerr's Trending, Popular Movies and Popular Series lists as rows, including titles that are not in the library yet. Movies can be requested with one click, series open the season picker; titles that are already available are hidden.\n- **Controls:** Admin toggle `EnableSeerrDiscoverRows` (Plugin settings → Seerr), and the rows `seerrtrending`, `seerrmovies` and `seerrtv` can be hidden or reordered per profile like any other home row. Kids and Guest Pass permission gates from the Seerr settings apply.\n- Based on StreamFlix v1.0.2 (1.0.2.0).",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.1-discover/Jellyfin.Plugin.StreamFlix_1.0.2.1_10.11.0.zip",
+        "checksum": "76039b4303227d24bcb0ed2817ebda5d",
+        "timestamp": "2026-12-18T16:51:14Z"
+      },
+      {
+        "version": "1.0.2.1",
+        "changelog": "Build for Jellyfin 10.9 - 10.10 (.NET 8).\n\n- **Seerr Discover Rows (fork):** The home screen now shows Seerr's Trending, Popular Movies and Popular Series lists as rows, including titles that are not in the library yet. Movies can be requested with one click, series open the season picker; titles that are already available are hidden.\n- **Controls:** Admin toggle `EnableSeerrDiscoverRows` (Plugin settings → Seerr), and the rows `seerrtrending`, `seerrmovies` and `seerrtv` can be hidden or reordered per profile like any other home row. Kids and Guest Pass permission gates from the Seerr settings apply.\n- Based on StreamFlix v1.0.2 (1.0.2.0).",
+        "targetAbi": "10.9.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.1-discover/Jellyfin.Plugin.StreamFlix_1.0.2.1_10.9.0.zip",
+        "checksum": "d0a76fbde38e81a0cd7ab21a4cd19b84",
+        "timestamp": "2026-12-18T16:51:14Z"
+      }
+    ]
+  }
+]
