@@ -1,7 +1,7 @@
 ---
 name: "StreamFlix"
 guid: "7cc1a505-91f6-4661-b4f9-7eee8be33b19"
-version: "1.0.2.3"
+version: "1.0.2.4"
 targetAbi: "12.0.0.0"
 framework: "net10.0"
 owner: "StreamFlix"
@@ -21,6 +21,7 @@ imageUrl: "https://raw.githubusercontent.com/streamflix-dev/jellyfin-streamflix/
 artifacts:
   - "Jellyfin.Plugin.StreamFlix.dll"
 changelog: >
+  - StreamFlix TV Android TV app (StreamFlix-TV.apk) and Chromecast TV-layout detection
   - Custom accent color now applies to every StreamFlix and Jellyfin accent element, including the admin page
   - StreamFlix v1.0.2.2 (fork): Added ShowHeroBadges and ShowTop10RankBadges admin settings to hide the Hero/Detail badge row and the #n Top 10 poster badges.
   - StreamFlix v1.0.2.1 (Seerr Discover fork): Added Seerr Discover home rows (Trending Now, Popular Movies to Request, Popular Series to Request) with 1-click movie requests and season requests for series, an admin toggle (EnableSeerrDiscoverRows), per-profile row visibility/order, and Kids/Guest permission gates.

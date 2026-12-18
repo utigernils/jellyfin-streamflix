@@ -4,6 +4,8 @@
 > **Install this fork:** in Jellyfin, open **Dashboard → Plugins → Repositories**, remove the upstream StreamFlix repository if present, and add
 > `https://raw.githubusercontent.com/<your-github-user>/<your-fork-name>/main/manifest.json`.
 > The `Build Jellyfin Plugin & Update Repository Manifest` workflow builds all three Jellyfin targets, publishes a GitHub Release and updates `manifest.json` on every push to `main`.
+>
+> **Android TV / Google TV:** every release also carries `StreamFlix-TV.apk`, a full-screen remote-friendly shell that runs this StreamFlix UI on the TV (the official Jellyfin Android TV app is native and cannot show web plugins). See [`android-tv/README.md`](android-tv/README.md).
 
 <div align="center">
 

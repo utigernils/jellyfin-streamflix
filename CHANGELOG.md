@@ -5,6 +5,10 @@ All notable changes to **StreamFlix for Jellyfin** are documented in this file a
 
 ## Stable Channel (`main`)
 
+### `v1.0.2.4-discover` (`1.0.2.4`) — StreamFlix TV for Android TV (fork)
+- **StreamFlix TV APK:** New `android-tv/` app, a full-screen Android TV / Google TV shell around Jellyfin Web with a home-screen banner, TV User-Agent (`StreamFlixTV/<version> (Android TV)`), remote Back forwarded as webOS-style `GoBack` (461), hold-Back menu (Reload / Change server / Exit), keep-awake only during playback and pause on leaving the app. The release workflow builds it after the plugin and attaches `StreamFlix-TV.apk` to the release (optional stable signing via `SFTV_KEYSTORE_BASE64` / `SFTV_KEYSTORE_PASSWORD` secrets, optional `STREAMFLIX_TV_SERVER_URL` variable).
+- **TV detection:** `Chromecast` and `StreamFlixTV` user agents now switch StreamFlix to its D-pad TV layout (also helps the Jellyfin mobile app sideloaded on a Chromecast with Google TV).
+
 ### `v1.0.2.3-discover` (`1.0.2.3`) — Accent Color Everywhere (fork)
 - **Custom accent applies everywhere:** All remaining hardcoded StreamFlix reds (`#E50914`, `rgba(229, 9, 20, …)` and their hover/dark shades) in the web stylesheets and JS-generated inline styles now use the accent variables. `body.bfx-active` no longer pins Jellyfin's `--accent` / `--theme-primary-color` / `--theme-accent-text-color` / `--deftraback` to red, so native Jellyfin elements follow the accent too.
 - **Derived shades:** `applyBrandAccentTheme()` now also sets `--bfx-accent-light`, `--bfx-accent-dark` and `--bfx-accent-deep` from the configured color for gradients and pressed states.

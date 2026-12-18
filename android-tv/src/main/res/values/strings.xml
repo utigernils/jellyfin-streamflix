@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StreamFlix TV</string>
+    <string name="setup_hint">Address of your Jellyfin server</string>
+    <string name="setup_example">e.g. https://jellyfin.example.com or http://192.168.1.20:8096</string>
+    <string name="setup_tip">Tip: later, hold the Back button to open this app\'s menu.</string>
+    <string name="connect">Connect</string>
+    <string name="invalid_url">Please enter a valid server address.</string>
+    <string name="error_title">Can\'t reach the server</string>
+    <string name="error_ssl">The server\'s certificate is not valid.</string>
+    <string name="retry">Try again</string>
+    <string name="change_server">Change server</string>
+    <string name="reload">Reload</string>
+    <string name="exit">Exit</string>
+    <string name="press_back_again">Press Back again to exit</string>
+</resources>

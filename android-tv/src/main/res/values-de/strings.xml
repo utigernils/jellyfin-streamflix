@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Adresse deines Jellyfin-Servers</string>
+    <string name="setup_example">z. B. https://jellyfin.example.com oder http://192.168.1.20:8096</string>
+    <string name="setup_tip">Tipp: Später öffnet langes Drücken der Zurück-Taste das Menü dieser App.</string>
+    <string name="connect">Verbinden</string>
+    <string name="invalid_url">Bitte gib eine gültige Server-Adresse ein.</string>
+    <string name="error_title">Server nicht erreichbar</string>
+    <string name="error_ssl">Das Zertifikat des Servers ist ungültig.</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="change_server">Server ändern</string>
+    <string name="reload">Neu laden</string>
+    <string name="exit">Beenden</string>
+    <string name="press_back_again">Zum Beenden nochmals Zurück drücken</string>
+</resources>

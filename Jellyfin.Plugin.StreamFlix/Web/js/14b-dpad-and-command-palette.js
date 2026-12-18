@@ -2,7 +2,7 @@
     /* ----------------------------------------------------------------------
        Device Layout Detection (Phone & TV) + 2D Spatial D-Pad Navigation
        ---------------------------------------------------------------------- */
-    var TV_UA_RE = /\b(SmartTV|SMART-TV|Web0S|WebOS|Tizen|BRAVIA|AFT[A-Z0-9]*|FireTV|Android\s*TV|GoogleTV|AppleTV|CrKey|Roku|Viera|NetCast|Xbox|PlayStation|SHIELD)\b/i;
+    var TV_UA_RE = /\b(SmartTV|SMART-TV|Web0S|WebOS|Tizen|BRAVIA|AFT[A-Z0-9]*|FireTV|Android\s*TV|GoogleTV|AppleTV|CrKey|Chromecast|StreamFlixTV|Roku|Viera|NetCast|Xbox|PlayStation|SHIELD)\b/i;
 
     function detectTvEnvironment() {
         try {
