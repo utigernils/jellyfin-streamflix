@@ -192,6 +192,7 @@ public static partial class StreamFlixSeerrService
         ServersCache.Clear();
         PublicSettingsCache.Clear();
         SearchCache.Clear();
+        DiscoverCache.Clear();
         RecentRequestsCache.Clear();
     }
 

@@ -739,6 +739,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
                 AllowAutoSkipSegments = BoolVal(root, nameof(PluginConfiguration.AllowAutoSkipSegments), true),
                 EnablePlayerChapterStrip = BoolVal(root, nameof(PluginConfiguration.EnablePlayerChapterStrip), true),
                 EnableSeerrReadyBadge = BoolVal(root, nameof(PluginConfiguration.EnableSeerrReadyBadge), true),
+                EnableSeerrDiscoverRows = BoolVal(root, nameof(PluginConfiguration.EnableSeerrDiscoverRows), true),
                 DismissedWelcomeV1Banner = BoolVal(root, nameof(PluginConfiguration.DismissedWelcomeV1Banner), false),
                 EnableCustomClientApi = BoolVal(root, nameof(PluginConfiguration.EnableCustomClientApi), true),
                 ClientApiAllowAuth = BoolVal(root, nameof(PluginConfiguration.ClientApiAllowAuth), true),

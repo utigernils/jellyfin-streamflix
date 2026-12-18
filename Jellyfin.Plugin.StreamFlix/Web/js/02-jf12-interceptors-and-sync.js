@@ -1559,7 +1559,9 @@
             || prevAllowHeroTrailerAudio !== nextAllowHeroTrailerAudio
             || prevHomeRowsSig !== nextHomeRowsSig
             || prevNavSig !== nextNavSig
-            || prevCfg.uiLanguage !== nextUiLanguage;
+            || prevCfg.uiLanguage !== nextUiLanguage
+            || Boolean(prevCfg.seerrEnabled) !== Boolean(cfg.seerrEnabled)
+            || (prevCfg.enableSeerrDiscoverRows !== false) !== (cfg.enableSeerrDiscoverRows !== false);
 
         state.pluginDisabled = false;
         state.configFresh = true;
@@ -1629,6 +1631,7 @@
             allowAutoSkipSegments: cfg.allowAutoSkipSegments !== false,
             enablePlayerChapterStrip: cfg.enablePlayerChapterStrip !== false,
             enableSeerrReadyBadge: cfg.enableSeerrReadyBadge !== false,
+            enableSeerrDiscoverRows: cfg.enableSeerrDiscoverRows !== false,
             dismissedWelcomeV1Banner: Boolean(cfg.dismissedWelcomeV1Banner),
             enableCustomClientApi: cfg.enableCustomClientApi !== false,
             visualPreset: nextVisualPreset,

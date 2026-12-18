@@ -677,10 +677,13 @@
         { id: 'personal', label: 'Top Picks for You' },
         { id: 'because', label: 'Because You Watched (Dynamic)' },
         { id: 'top10', label: 'Top 10 Today' },
+        { id: 'seerrtrending', label: 'Trending Now (Seerr)' },
         { id: 'mylist', label: 'My List' },
         { id: 'acclaimed', label: 'Critically Acclaimed' },
         { id: 'movies', label: 'New Movies' },
         { id: 'series', label: 'New Shows' },
+        { id: 'seerrmovies', label: 'Popular Movies to Request (Seerr)' },
+        { id: 'seerrtv', label: 'Popular Series to Request (Seerr)' },
         { id: 'gems', label: 'Hidden Gems' },
         { id: 'collections', label: 'Collections' },
         { id: 'watchagain', label: 'Watch It Again' }
@@ -748,7 +751,10 @@
         'acclaimed',
         'gems',
         'collections',
-        'watchagain'
+        'watchagain',
+        'seerrtrending',
+        'seerrmovies',
+        'seerrtv'
     ];
 
     function getEffectiveHomeRowPlan() {
@@ -777,7 +783,10 @@
             series: true,
             gems: true,
             collections: true,
-            watchagain: true
+            watchagain: true,
+            seerrtrending: true,
+            seerrmovies: true,
+            seerrtv: true
         };
 
         var hiddenMap = {};

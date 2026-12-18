@@ -596,6 +596,7 @@ public static partial class StreamFlixSeerrService
         var respBody = await resp.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
 
         SearchCache.Clear();
+        DiscoverCache.Clear();
         RecentRequestsCache.Clear();
 
         if ((int)resp.StatusCode == 409)
@@ -754,6 +755,7 @@ public static partial class StreamFlixSeerrService
             cancellationToken).ConfigureAwait(false);
 
         SearchCache.Clear();
+        DiscoverCache.Clear();
         RecentRequestsCache.Clear();
 
         if ((int)resp.StatusCode == 404)

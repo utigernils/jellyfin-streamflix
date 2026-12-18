@@ -3,11 +3,13 @@ import { runSessionAndGateChecks } from './smoke/02-sessions-and-gates.mjs';
 import { runVmHubAndFeatureChecks } from './smoke/03-vm-hub-and-features.mjs';
 import { runV1HardeningAndTransparencyChecks } from './smoke/04-v1-hardening-and-transparency.mjs';
 import { runIssuesAndPolishChecks } from './smoke/05-issues-53-54-cast-and-polish.mjs';
+import { runSeerrDiscoverRowChecks } from './smoke/06-seerr-discover-rows.mjs';
 
 runBundleAndCssChecks();
 await runSessionAndGateChecks();
 await runVmHubAndFeatureChecks();
 await runV1HardeningAndTransparencyChecks();
 await runIssuesAndPolishChecks();
+await runSeerrDiscoverRowChecks();
 
 console.log('ALL STREAMFLIX SMOKE CHECKS PASSED!');

@@ -6,6 +6,11 @@ All notable changes to **StreamFlix for Jellyfin** are documented in this file a
 
 ## Stable Channel (`main`)
 
+### `v1.0.2.1-discover` (`1.0.2.1`) — Seerr Discover Rows (fork)
+- **Seerr Discover Rows:** New home rows *Trending Now*, *Popular Movies to Request* and *Popular Series to Request* from Seerr's `/api/v1/discover/*` endpoints via the new `GET /StreamFlix/Seerr/Discover` endpoint (API key stays server-side, Kids/Guest/profile Seerr permissions enforced, adult and fully available titles filtered, 10-minute cache cleared on request/cancel). Cards reuse the Seerr request flow: 1-click movie requests, season picker for series, live status updates.
+- **Controls:** Admin toggle `EnableSeerrDiscoverRows` (default on); row ids `seerrtrending`, `seerrmovies`, `seerrtv` work with admin and per-profile home row order/visibility; *Trending Now* also appears in *New & Popular*.
+- **Fork release pipeline:** Fresh `manifest.json`, release tag `v1.0.2.1-discover`, build attestation no longer blocks releases on repositories without attestation support.
+
 ### `v1.0.2` (`1.0.2.0`) — Jellyfin 10.10 ABI Fix, Smart TV / webOS, JMP Multi-Server Switching, Watch Party Guest Passes & UI Polish
 - **Jellyfin 10.10.x Binary ABI Compatibility (`jf109`):** Resolved `SF-SRV-750` / `System.MissingMethodException` failures on Jellyfin `10.10.x` (`10.10.0`–`10.10.7`) across login, Quick Connect, Admin Elevation, Profile Activation, Guest Passes, Showcase, Trailers, Seerr, and Co-Watching via cached cross-version shims for `AuthenticationResult.SessionInfo` and `BaseItem.IsVisible` (fail-closed with `skipAllowedTagsCheck: false`), unified `IUserDataManager.SaveUserData(User, ...)` across all targets, and source-guard regression tests.
 - **Profile Switcher Scoping, Custom Avatars & Native Details Page (`#53`, `#54`):** Scoped `/StreamFlix/PublicConfig` profile switcher artwork and server API responses strictly to accessible user libraries and parental controls (with fail-closed empty-folder handling); fixed Owner/Admin profile photo upload logout loops and added scoped HMAC avatar tokens (`profile_avatar:v1`); repaired native `#itemDetailPage` layout, hero backdrop, track selectors, and `Play`/`Resume` labels; and added `SF-HC-11` passwordless linked-profile detection with 1-click password randomization.

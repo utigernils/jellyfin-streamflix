@@ -263,6 +263,7 @@ public class PluginConfiguration : BasePluginConfiguration
         AllowAutoSkipSegments = true;
         EnablePlayerChapterStrip = true;
         EnableSeerrReadyBadge = true;
+        EnableSeerrDiscoverRows = true;
         DismissedWelcomeV1Banner = false;
         EnableCustomClientApi = true;
         ClientApiAllowAuth = true;
@@ -612,6 +613,12 @@ public class PluginConfiguration : BasePluginConfiguration
     /// Gets or sets a value indicating whether Media Requests shows a Ready-to-Watch notification badge when requested titles become playable.
     /// </summary>
     public bool EnableSeerrReadyBadge { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether Seerr Discover rows (Trending, Popular Movies, Popular Series) are shown on the home screen,
+    /// so titles that are not in the library yet can be requested directly from the home rows.
+    /// </summary>
+    public bool EnableSeerrDiscoverRows { get; set; } = true;
 
     /// <summary>
     /// Gets or sets a value indicating whether the administrator dismissed the one-time StreamFlix 1.0 welcome banner in plugin settings.

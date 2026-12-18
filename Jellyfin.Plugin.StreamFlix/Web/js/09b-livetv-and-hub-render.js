@@ -1169,6 +1169,7 @@
                 if (d.top10Items.length > 0) {
                     rowsHtml += buildRowHtml('top10', rowTitle(getTop10RowTitle()), top10Cards(), { className: 'streamflix-row-top10' });
                 }
+                rowsHtml += buildSeerrDiscoverRowHtml('trending');
                 rowsHtml += smartRowsHtml(['smart-acclaimed', 'smart-gems', 'smart-binge']);
             } else if (hotTab === 'new') {
                 if (addedThisWeek.length > 0) {
@@ -1190,6 +1191,7 @@
                 if (Array.isArray(hotEx.seerrComingSoon) && hotEx.seerrComingSoon.length > 0) {
                     rowsHtml += buildRowHtml('hot-seerr-soon', rowTitle('Coming Soon via Seerr', hotEx.seerrComingSoon.length), hotEx.seerrComingSoon.map(buildSeerrCardHtml).join(''));
                 }
+                rowsHtml += buildSeerrDiscoverRowHtml('trending');
                 if (addedThisWeek.length >= 3) {
                     rowsHtml += buildRowHtml('hot-week', rowTitle('Worth the Wait · Added This Week', addedThisWeek.length), addedThisWeek.map(buildPosterCardHtml).join(''));
                 }
@@ -1442,6 +1444,15 @@
                     return pr.watchAgain.length > 0
                         ? buildRowHtml('watchagain', rowTitle(sfT('row_watch_again')), pr.watchAgain.map(buildPosterCardHtml).join(''))
                         : '';
+                },
+                seerrtrending: function () {
+                    return buildSeerrDiscoverRowHtml('trending');
+                },
+                seerrmovies: function () {
+                    return buildSeerrDiscoverRowHtml('movies');
+                },
+                seerrtv: function () {
+                    return buildSeerrDiscoverRowHtml('tv');
                 }
             };
 

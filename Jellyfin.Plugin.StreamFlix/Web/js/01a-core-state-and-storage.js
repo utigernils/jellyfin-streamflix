@@ -10,7 +10,7 @@
     }
     window.__STREAMFLIX_BOOTSTRAPPED__ = true;
 
-    var VERSION = '1.0.2.0';
+    var VERSION = '1.0.2.1';
     var memoryStorageFallback = {};
     var sessionMemoryFallback = {};
     var TV_PAIR_PENDING_KEY = 'streamflix_pending_tv_pair_v1';
@@ -147,6 +147,7 @@
         allowAutoSkipSegments: true,
         enablePlayerChapterStrip: true,
         enableSeerrReadyBadge: true,
+        enableSeerrDiscoverRows: true,
         enableCustomClientApi: true,
         visualPreset: 'netflix',
         cardDensity: 'standard',

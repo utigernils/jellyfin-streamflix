@@ -1,3 +1,10 @@
+> [!NOTE]
+> **Seerr Discover fork.** This fork adds **Seerr Discover rows** to the StreamFlix home screen: *Trending Now*, *Popular Movies to Request* and *Popular Series to Request* — the same lists Seerr shows, including titles that are not in your library yet. Movies can be requested with one click, series open the season picker, and titles that are already available are hidden. Admins can switch the rows off under **Plugin settings → Seerr → Show Seerr Discover rows**; every profile can hide or reorder them like any other home row.
+>
+> **Install this fork:** in Jellyfin, open **Dashboard → Plugins → Repositories**, remove the upstream StreamFlix repository if present, and add
+> `https://raw.githubusercontent.com/<your-github-user>/<your-fork-name>/main/manifest.json`.
+> The `Build Jellyfin Plugin & Update Repository Manifest` workflow builds all three Jellyfin targets, publishes a GitHub Release and updates `manifest.json` on every push to `main`.
+
 <div align="center">
 
 # StreamFlix for Jellyfin

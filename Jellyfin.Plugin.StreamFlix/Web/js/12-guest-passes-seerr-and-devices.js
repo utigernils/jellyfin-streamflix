@@ -397,6 +397,7 @@
     }
 
     function applySeerrStatusUpdate(tmdbId, isTv, nextStatus, nextLabel) {
+        updateSeerrDiscoverItemStatus(tmdbId, isTv, nextStatus, nextLabel);
         if (Array.isArray(state.seerrSearchResults)) {
             state.seerrSearchResults.forEach(function (it) {
                 if (it && Number(it.tmdbId) === Number(tmdbId) && (String(it.mediaType || '').toLowerCase() === 'tv') === Boolean(isTv)) {

@@ -469,6 +469,7 @@
                         allowAutoSkipSegments: $('#AllowAutoSkipSegments').checked,
                         enablePlayerChapterStrip: $('#EnablePlayerChapterStrip').checked,
                         enableSeerrReadyBadge: $('#EnableSeerrReadyBadge').checked,
+                        enableSeerrDiscoverRows: $('#EnableSeerrDiscoverRows').checked,
                         enableCustomClientApi: $('#EnableCustomClientApi').checked,
                         clientApiAllowAuth: $('#ClientApiAllowAuth').checked,
                         clientApiAllowDiscovery: $('#ClientApiAllowDiscovery').checked,

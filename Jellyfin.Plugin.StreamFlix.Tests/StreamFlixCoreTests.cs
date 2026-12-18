@@ -72,6 +72,23 @@ public partial class StreamFlixCoreTests
         Assert.Empty(StreamFlixController.NormalizeHomeRowIds(null));
     }
 
+    [Fact]
+    public void SeerrDiscoverRows_DefaultOn_KnownRowIdsAndCategories()
+    {
+        Assert.True(new PluginConfiguration().EnableSeerrDiscoverRows);
+        Assert.Null(new SaveAdminConfigRequest().EnableSeerrDiscoverRows);
+
+        var normalized = StreamFlixController.NormalizeHomeRowIds(
+            new[] { "SeerrTrending", "seerrmovies", "seerrtv", "seerrunknown" });
+        Assert.Equal(new[] { "seerrtrending", "seerrmovies", "seerrtv" }, normalized);
+
+        Assert.Equal("trending", StreamFlixSeerrService.NormalizeDiscoverCategory(" Trending "));
+        Assert.Equal("movies", StreamFlixSeerrService.NormalizeDiscoverCategory("movie"));
+        Assert.Equal("tv", StreamFlixSeerrService.NormalizeDiscoverCategory("series"));
+        Assert.Null(StreamFlixSeerrService.NormalizeDiscoverCategory("person"));
+        Assert.Equal(new[] { "trending", "movies", "tv" }, StreamFlixSeerrService.DiscoverCategoryIds);
+    }
+
     [Theory]
     [InlineData("https://www.youtube.com/watch?v=zSWdZVtXT7E", "zSWdZVtXT7E")]
     [InlineData("https://m.youtube.com/watch?list=PL123&v=zSWdZVtXT7E&t=12s", "zSWdZVtXT7E")]

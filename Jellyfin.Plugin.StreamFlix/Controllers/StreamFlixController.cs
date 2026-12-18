@@ -399,6 +399,11 @@ public partial class StreamFlixController : ControllerBase
                 config.EnableSeerrReadyBadge = request.EnableSeerrReadyBadge.Value;
             }
 
+            if (request.EnableSeerrDiscoverRows.HasValue)
+            {
+                config.EnableSeerrDiscoverRows = request.EnableSeerrDiscoverRows.Value;
+            }
+
             if (request.DismissedWelcomeV1Banner.HasValue)
             {
                 config.DismissedWelcomeV1Banner = request.DismissedWelcomeV1Banner.Value;
@@ -1049,6 +1054,7 @@ public partial class StreamFlixController : ControllerBase
             allowAutoSkipSegments = config.AllowAutoSkipSegments,
             enablePlayerChapterStrip = config.EnablePlayerChapterStrip,
             enableSeerrReadyBadge = config.EnableSeerrReadyBadge,
+            enableSeerrDiscoverRows = config.EnableSeerrDiscoverRows,
             enableCustomClientApi = config.EnableCustomClientApi,
             visualPreset = NormalizeVisualPreset(config.VisualPreset),
             cardDensity = NormalizeCardDensity(config.CardDensity),
@@ -1203,6 +1209,9 @@ public partial class StreamFlixController : ControllerBase
             "gems",
             "collections",
             "watchagain",
+            "seerrtrending",
+            "seerrmovies",
+            "seerrtv",
         };
         return raw
             .Where(id => !string.IsNullOrWhiteSpace(id) && allowedRowIds.Contains(id!.Trim()))
@@ -1436,6 +1445,7 @@ public partial class StreamFlixController : ControllerBase
             allowAutoSkipSegments = config.AllowAutoSkipSegments,
             enablePlayerChapterStrip = config.EnablePlayerChapterStrip,
             enableSeerrReadyBadge = config.EnableSeerrReadyBadge,
+            enableSeerrDiscoverRows = config.EnableSeerrDiscoverRows,
             dismissedWelcomeV1Banner = config.DismissedWelcomeV1Banner,
             enableCustomClientApi = config.EnableCustomClientApi,
             clientApiAllowAuth = config.ClientApiAllowAuth,

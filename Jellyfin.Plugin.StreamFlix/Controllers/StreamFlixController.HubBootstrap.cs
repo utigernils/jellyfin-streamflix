@@ -188,6 +188,7 @@ public partial class StreamFlixController
             allowAutoSkipSegments = config.AllowAutoSkipSegments,
             enablePlayerChapterStrip = config.EnablePlayerChapterStrip,
             enableSeerrReadyBadge = config.EnableSeerrReadyBadge,
+            enableSeerrDiscoverRows = config.EnableSeerrDiscoverRows,
             enableCustomClientApi = config.EnableCustomClientApi,
             clientApiAllowAuth = config.ClientApiAllowAuth,
             clientApiAllowDiscovery = config.ClientApiAllowDiscovery,
@@ -421,6 +422,11 @@ public partial class StreamFlixController
             if (request.EnableSeerrReadyBadge.HasValue)
             {
                 config.EnableSeerrReadyBadge = request.EnableSeerrReadyBadge.Value;
+            }
+
+            if (request.EnableSeerrDiscoverRows.HasValue)
+            {
+                config.EnableSeerrDiscoverRows = request.EnableSeerrDiscoverRows.Value;
             }
 
             if (!isLayoutOnly)

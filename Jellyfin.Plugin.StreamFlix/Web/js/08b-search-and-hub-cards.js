@@ -704,6 +704,9 @@
             }
         });
         if (!matchItem) {
+            matchItem = findSeerrDiscoverItem(tmdbId, isTv);
+        }
+        if (!matchItem) {
             return false;
         }
         var existingCards = document.querySelectorAll('[data-seerr-key="' + key + '"]');
@@ -1272,7 +1275,7 @@
             });
         });
         var map = {};
-        (state.seerrSearchResults || []).concat((state.hotTabExtra && state.hotTabExtra.seerrComingSoon) || []).forEach(function (s) {
+        (state.seerrSearchResults || []).concat((state.hotTabExtra && state.hotTabExtra.seerrComingSoon) || [], getSeerrDiscoverAllItems()).forEach(function (s) {
             if (s && s.tmdbId) {
                 var k = (String(s.mediaType || '').toLowerCase() === 'tv' ? 'tv' : 'movie') + ':' + s.tmdbId;
                 if (!map[k]) { map[k] = s; }
