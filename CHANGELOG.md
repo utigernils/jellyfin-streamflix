@@ -1,7 +1,6 @@
 # Changelog
 
 All notable changes to **StreamFlix for Jellyfin** are documented in this file and on the [GitHub Releases](https://github.com/streamflix-dev/jellyfin-streamflix/releases) page.
-
 ---
 
 ## Stable Channel (`main`)
