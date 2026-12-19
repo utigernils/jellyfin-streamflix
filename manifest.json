@@ -9,6 +9,30 @@
     "imageUrl": "https://raw.githubusercontent.com/utigernils/jellyfin-streamflix/main/Jellyfin.Plugin.StreamFlix/thumb.png",
     "versions": [
       {
+        "version": "1.0.2.4",
+        "changelog": "Build for Jellyfin 12.x (.NET 10).\n\n- New StreamFlix TV APK for Android TV / Google TV (attached to every release as StreamFlix-TV.apk): full-screen remote-friendly shell for the StreamFlix UI\n- Chromecast and StreamFlix TV user agents switch StreamFlix to the D-pad TV layout",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.4-discover/Jellyfin.Plugin.StreamFlix_1.0.2.4_12.0.0.zip",
+        "checksum": "032d2e20d82e7232c812b88feb4494ab",
+        "timestamp": "2026-12-19T09:22:10Z"
+      },
+      {
+        "version": "1.0.2.4",
+        "changelog": "Build for Jellyfin 10.11.x (.NET 9).\n\n- New StreamFlix TV APK for Android TV / Google TV (attached to every release as StreamFlix-TV.apk): full-screen remote-friendly shell for the StreamFlix UI\n- Chromecast and StreamFlix TV user agents switch StreamFlix to the D-pad TV layout",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.4-discover/Jellyfin.Plugin.StreamFlix_1.0.2.4_10.11.0.zip",
+        "checksum": "7c027933bde5618c9af41294d4ebf248",
+        "timestamp": "2026-12-19T09:22:10Z"
+      },
+      {
+        "version": "1.0.2.4",
+        "changelog": "Build for Jellyfin 10.9 - 10.10 (.NET 8).\n\n- New StreamFlix TV APK for Android TV / Google TV (attached to every release as StreamFlix-TV.apk): full-screen remote-friendly shell for the StreamFlix UI\n- Chromecast and StreamFlix TV user agents switch StreamFlix to the D-pad TV layout",
+        "targetAbi": "10.9.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.4-discover/Jellyfin.Plugin.StreamFlix_1.0.2.4_10.9.0.zip",
+        "checksum": "08586f4172eef5955d343e17be9571a6",
+        "timestamp": "2026-12-19T09:22:10Z"
+      },
+      {
         "version": "1.0.2.3",
         "changelog": "Build for Jellyfin 12.x (.NET 10).\n\n- Custom accent color now applies everywhere: all hardcoded StreamFlix reds in the web UI (buttons, badges, progress bars, focus rings, gradients, Jellyfin theme variables) follow the configured accent\n- Derived light/dark/deep accent shades are computed from the configured color\n- The admin settings page follows the accent and previews it live while picking",
         "targetAbi": "12.0.0.0",
