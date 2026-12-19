@@ -18,16 +18,15 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-  PLUGIN_VERSION: "1.0.2.7"
-  RELEASE_TAG: "v1.0.2.7-discover"
+  PLUGIN_VERSION: "1.0.2.8"
+  RELEASE_TAG: "v1.0.2.8-discover"
   PLUGIN_GUID: "7cc1a505-91f6-4661-b4f9-7eee8be33b19"
   PLUGIN_NAME: "StreamFlix"
   PLUGIN_OVERVIEW: "Netflix-style UI, Household Profiles, Guest Passes, Seerr Requests & Seerr Discover Rows for Jellyfin"
   PLUGIN_DESCRIPTION: "Transforms Jellyfin Web into StreamFlix: a zero-flash cinema UI with Google/OIDC/QR sign-in, real Jellyfin user profiles with custom photo avatars, Kids Mode with bedtime enforcement, synchronized Watch Together, temporary QR Guest Passes, Skip Intro & Credits, keyless Seerr requests, and a toggleable Custom Client REST API (/StreamFlix/Api/v1)."
   PLUGIN_CHANGELOG: |
-    - New StreamFlix TV app for Samsung Smart TVs (StreamFlix-TV.wgt attached to every release) with colour-key menu and zoom slider
-    - TV-shell bridge for the Samsung app (ready, video activity, colour keys)
-    - Samsung remote Back (XF86Back / 10009) closes StreamFlix overlays
+    - Layout fixes for older Smart TV browser engines (Samsung 2021 / Tizen 6.0 = Chromium 76): profile button, hero, gutters, spacing and focus rings now match newer devices
+    - Only one skip button: Jellyfin's native media-segment button hides while the StreamFlix skip pill is on
 
 jobs:
   build-and-publish:

@@ -8,6 +8,7 @@ import { runHeroAndRankBadgeChecks } from './smoke/07-hero-and-rank-badges.mjs';
 import { runAccentColorChecks } from './smoke/08-accent-colors.mjs';
 import { runAndroidTvShellChecks } from './smoke/09-android-tv-shell.mjs';
 import { runTizenShellChecks } from './smoke/10-tizen-shell.mjs';
+import { runLegacyTvCssChecks } from './smoke/11-legacy-tv-css.mjs';
 
 runBundleAndCssChecks();
 await runSessionAndGateChecks();
@@ -19,5 +20,6 @@ await runHeroAndRankBadgeChecks();
 runAccentColorChecks();
 runAndroidTvShellChecks();
 runTizenShellChecks();
+runLegacyTvCssChecks();
 
 console.log('ALL STREAMFLIX SMOKE CHECKS PASSED!');

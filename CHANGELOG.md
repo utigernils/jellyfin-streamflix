@@ -5,6 +5,11 @@ All notable changes to **StreamFlix for Jellyfin** are documented in this file a
 
 ## Stable Channel (`main`)
 
+### `v1.0.2.8-discover` (`1.0.2.8`) — Older TV browser engines (fork)
+- **Samsung 2021 / older Smart TV layout:** Tizen 6.0 ships Chromium 76, which does not know `clamp()`/`min()`/`max()` (79), `inset` (87), flex `gap` (84) or `:focus-visible` (86). The TV gutter custom property therefore broke `right: var(--bfx-gutter)` (profile button on the left), the hero content slid into the sub-navigation and the hero arrows covered the Play button. New `tools/legacy-css.mjs` inserts a generated `@supports not (…)` fallback block right after every affected rule (values evaluated for a 1920×1080 TV, cascade order unchanged); modern browsers render pixel-identically. Verified in Chromium 76.0.3809.146 (the Tizen 6.0 engine) against current Chrome.
+- **One skip button:** Jellyfin 10.10+'s native media-segment `.skip-button` is hidden while StreamFlix's own Skip Intro / Credits pill is enabled (Intro Skipper still provides the segments).
+- **Developer note:** after editing `Web/css`, run `node tools/legacy-css.mjs`; smoke test 11 fails when the fallbacks are out of date.
+
 ### `v1.0.2.7-discover` (`1.0.2.7`) — StreamFlix TV for Samsung (fork)
 - **StreamFlix TV for Samsung Smart TVs:** New `tizen/` app that shows the server's own Jellyfin Web (with StreamFlix) full screen in a frame, with first-start server setup, registered media and colour keys, a colour-key menu (Reload, Display size, Change server, Exit) and a 50–200 % zoom slider with live preview that is suspended during video playback. The release workflow packages `StreamFlix-TV.wgt` with the Tizen SDK image (`vitalets/tizen-webos-sdk:3.0`) and attaches it to the release.
 - **TV-shell bridge:** New `14a2-tv-shell-bridge.js`, active only inside the Samsung app's frame (Tizen User-Agent + `sftvShell=tizen`): reports readiness and video activity, forwards colour keys and pauses media when the app is backgrounded. It posts only these flags.

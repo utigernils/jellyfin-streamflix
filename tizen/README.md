@@ -52,6 +52,12 @@ Newer TVs only accept apps signed with a Samsung certificate for that specific T
 [Jellyfin2Samsung](https://github.com/Jellyfin2Samsung/Samsung-Jellyfin-Installer): choose *custom .wgt*,
 select `StreamFlix-TV.wgt` and install; the tool creates the Samsung certificate and re-signs the app.
 
+## Older TV browser engines
+
+Samsung TVs keep the browser engine of their model year (2021 / Tizen 6.0: Chromium 76). StreamFlix 1.0.2.8+
+ships generated fallbacks for the CSS features such engines lack (see `tools/legacy-css.mjs`), so the layout matches
+newer devices.
+
 ## Limitations
 
 - Playback uses the TV's web engine through Jellyfin Web. Jellyfin Web recognises Tizen and enables the TV's
