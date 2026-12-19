@@ -12,10 +12,10 @@ with a TV remote.
   Jellyfin Web switch to their D-pad TV layouts automatically.
 - **Back** is forwarded to the page as a webOS-style `GoBack` key: dialogs, the player and overlays close
   first; on the home screen, press Back twice to exit.
-- **Hold Back** (or press Menu) for: Reload, Display size, Change server, Exit.
+- **Hold Back** (or press Menu) for: Reload, Display size (zoom slider), Change server, Exit.
 - Renders the 1920×1080 layout of Smart TV browsers (Android TV WebViews only report 960×540, which made
-  everything twice as large). *Display size* switches between Small (1920, default), Medium (1600),
-  Large (1280) and the device default.
+  everything twice as large). *Display size* is a slider from 50 % to 200 % (100 % = 1920px TV layout)
+  with a live preview: ◀ ▶ adjusts, OK saves, Back cancels.
 - Keeps the screen awake only while something is playing; pauses playback when you leave the app.
 - Rejects invalid TLS certificates; plain `http://` works for LAN addresses.
 

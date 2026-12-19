@@ -20,6 +20,7 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
@@ -40,6 +41,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -67,10 +69,15 @@ public class MainActivity extends Activity {
 
     private static final String PREFS = "streamflix_tv";
     private static final String KEY_SERVER = "server_url";
+    /** Pre-1.0.2.6 "Display size" choice (layout width), migrated to the zoom slider. */
     private static final String KEY_VIEWPORT = "viewport_width";
-    /** Layout widths offered under "Display size"; 0 = device default. 1920 matches Smart TV browsers. */
-    private static final int[] VIEWPORT_WIDTHS = {1920, 1600, 1280, 0};
-    private static final int DEFAULT_VIEWPORT_WIDTH = 1920;
+    private static final String KEY_ZOOM = "zoom_percent";
+    /** 100 % = the 1920px layout of Smart TV browsers that StreamFlix's TV mode is designed for. */
+    static final int TV_LAYOUT_WIDTH = 1920;
+    static final int ZOOM_MIN = 50;
+    static final int ZOOM_MAX = 200;
+    static final int ZOOM_STEP = 5;
+    static final int ZOOM_DEFAULT = 100;
     private static final long LONG_PRESS_MS = 700L;
     private static final long EXIT_WINDOW_MS = 2000L;
     private static final Pattern HOME_ROUTE = Pattern.compile("#/?(home(\\.html)?)?/?(\\?.*)?$", Pattern.CASE_INSENSITIVE);
@@ -340,7 +347,7 @@ public class MainActivity extends Activity {
                             startWeb();
                         }
                     } else if (which == 1) {
-                        showDisplaySizeMenu();
+                        showZoomDialog();
                     } else if (which == 2) {
                         showSetup(null);
                     } else {
@@ -350,55 +357,129 @@ public class MainActivity extends Activity {
                 .show();
     }
 
-    private void showDisplaySizeMenu() {
-        String[] items = {
-                getString(R.string.size_small),
-                getString(R.string.size_medium),
-                getString(R.string.size_large),
-                getString(R.string.size_device),
+    /** Zoom slider: live preview while moving, OK saves, Cancel/Back restores the previous value. */
+    private void showZoomDialog() {
+        if (webView == null) {
+            return;
+        }
+        final int original = zoomPercent();
+        final int[] current = {original};
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setPadding(dp(24), dp(8), dp(24), dp(4));
+        final TextView value = text(getString(R.string.zoom_value, original), 26, Color.WHITE, true);
+        box.addView(value);
+
+        final SeekBar bar = new SeekBar(this);
+        bar.setMax((ZOOM_MAX - ZOOM_MIN) / ZOOM_STEP);
+        bar.setProgress((original - ZOOM_MIN) / ZOOM_STEP);
+        bar.setKeyProgressIncrement(1);
+        bar.setFocusable(true);
+        box.addView(bar, new LinearLayout.LayoutParams(dp(480), ViewGroup.LayoutParams.WRAP_CONTENT));
+        box.addView(text(getString(R.string.zoom_hint), 14, Color.parseColor("#A3A3A3"), false));
+
+        final Runnable preview = () -> {
+            if (webView != null) {
+                applyViewport(webView, current[0]);
+            }
         };
-        int current = viewportWidth();
-        int checked = 0;
-        for (int i = 0; i < VIEWPORT_WIDTHS.length; i++) {
-            if (VIEWPORT_WIDTHS[i] == current) {
-                checked = i;
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                current[0] = ZOOM_MIN + progress * ZOOM_STEP;
+                value.setText(getString(R.string.zoom_value, current[0]));
+                mainHandler.removeCallbacks(preview);
+                mainHandler.postDelayed(preview, 120L);
             }
-        }
-        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+
+        final Runnable revert = () -> {
+            mainHandler.removeCallbacks(preview);
+            if (webView != null) {
+                applyViewport(webView, original);
+            }
+        };
+        AlertDialog dialog = new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                 .setTitle(R.string.display_size)
-                .setSingleChoiceItems(items, checked, (dialog, which) -> {
-                    prefs().edit().putInt(KEY_VIEWPORT, VIEWPORT_WIDTHS[which]).apply();
+                .setView(box)
+                .setPositiveButton(android.R.string.ok, (d, which) -> {
+                    mainHandler.removeCallbacks(preview);
+                    saveZoom(current[0]);
                     if (webView != null) {
-                        applyViewport(webView);
+                        applyViewport(webView, current[0]);
                     }
-                    dialog.dismiss();
                 })
-                .show();
-    }
-
-    private int viewportWidth() {
-        int width = prefs().getInt(KEY_VIEWPORT, DEFAULT_VIEWPORT_WIDTH);
-        for (int allowed : VIEWPORT_WIDTHS) {
-            if (allowed == width) {
-                return width;
-            }
+                .setNeutralButton(R.string.zoom_reset, (d, which) -> {
+                    mainHandler.removeCallbacks(preview);
+                    saveZoom(ZOOM_DEFAULT);
+                    if (webView != null) {
+                        applyViewport(webView, ZOOM_DEFAULT);
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, (d, which) -> revert.run())
+                .create();
+        dialog.setOnCancelListener(d -> revert.run());
+        Window window = dialog.getWindow();
+        if (window != null) {
+            // Keep the page visible and undimmed behind the slider so the preview can be judged.
+            window.setGravity(Gravity.BOTTOM);
+            window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
         }
-        return DEFAULT_VIEWPORT_WIDTH;
+        dialog.show();
+        bar.requestFocus();
     }
 
-    /** Sets the page's layout viewport to the chosen width (see assets/viewport.js). */
-    private void applyViewport(WebView view) {
-        int target = viewportWidth();
+    private int zoomPercent() {
+        SharedPreferences p = prefs();
+        if (p.contains(KEY_ZOOM)) {
+            return clampZoom(p.getInt(KEY_ZOOM, ZOOM_DEFAULT));
+        }
+        if (p.contains(KEY_VIEWPORT)) {
+            int width = p.getInt(KEY_VIEWPORT, TV_LAYOUT_WIDTH);
+            return width <= 0 ? ZOOM_MAX : clampZoom(Math.round(TV_LAYOUT_WIDTH * 100f / width));
+        }
+        return ZOOM_DEFAULT;
+    }
+
+    private void saveZoom(int zoom) {
+        prefs().edit().putInt(KEY_ZOOM, clampZoom(zoom)).remove(KEY_VIEWPORT).apply();
+    }
+
+    static int clampZoom(int zoom) {
+        int clamped = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom));
+        return Math.round(clamped / (float) ZOOM_STEP) * ZOOM_STEP;
+    }
+
+    /** Layout width for a zoom level: 100 % = 1920px, 50 % = 3840px, 200 % = 960px. */
+    static int layoutWidthForZoom(int zoom) {
+        return Math.round(TV_LAYOUT_WIDTH * 100f / clampZoom(zoom));
+    }
+
+    /** Sets the page's layout viewport for the given zoom (see assets/viewport.js). */
+    private void applyViewport(WebView view, int zoom) {
         int widthPx = view.getWidth() > 0 ? view.getWidth() : getResources().getDisplayMetrics().widthPixels;
         float density = getResources().getDisplayMetrics().density;
         float deviceCssWidth = density > 0 ? widthPx / density : widthPx;
-        String config = viewportConfigJs(target, deviceCssWidth);
-        view.evaluateJavascript(config + viewportJs, null);
+        view.evaluateJavascript(viewportConfigJs(layoutWidthForZoom(zoom), deviceCssWidth) + viewportJs, null);
     }
 
-    /** JS that publishes the viewport config; width 0 (or not wider than the device) keeps the default. */
+    private void applyViewport(WebView view) {
+        applyViewport(view, zoomPercent());
+    }
+
+    /** JS that publishes the viewport config; width 0 restores the device default. */
     static String viewportConfigJs(int targetWidth, float deviceCssWidth) {
-        if (targetWidth <= 0 || deviceCssWidth <= 0 || targetWidth <= deviceCssWidth) {
+        if (targetWidth <= 0 || deviceCssWidth <= 0) {
             return "window.__streamflixTvViewport={width:0,scale:1};\n";
         }
         float scale = deviceCssWidth / targetWidth;

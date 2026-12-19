@@ -140,13 +140,21 @@ export function runAndroidTvShellChecks() {
     runViewport({ width: 1600, scale: 0.6 }, emptyHead, []);
     assert.equal(emptyHead.children.length, 1, 'missing viewport meta must be created');
 
-    assert.match(activity, /VIEWPORT_WIDTHS = \{1920, 1600, 1280, 0\}/, 'Display size options');
-    assert.match(activity, /DEFAULT_VIEWPORT_WIDTH = 1920/, 'Default must match Smart TV browsers (1920x1080)');
+    assert.match(activity, /TV_LAYOUT_WIDTH = 1920;/, '100 % zoom must match Smart TV browsers (1920x1080)');
+    assert.match(activity, /ZOOM_MIN = 50;[\s\S]*ZOOM_MAX = 200;[\s\S]*ZOOM_STEP = 5;[\s\S]*ZOOM_DEFAULT = 100;/, 'Zoom slider range 50-200 % in 5 % steps, default 100 %');
     assert.match(activity, /onPageCommitVisible[\s\S]*?applyViewport\(view\)/, 'Viewport must be applied before the page becomes visible');
-    assert.match(activity, /showDisplaySizeMenu\(\)/, 'Hold-Back menu must offer Display size');
-    ['display_size', 'size_small', 'size_medium', 'size_large', 'size_device'].forEach((k) => {
+    assert.match(activity, /showZoomDialog\(\)/, 'Hold-Back menu must open the zoom slider');
+    assert.match(activity, /new SeekBar\(this\)[\s\S]*setKeyProgressIncrement\(1\)/, 'Zoom slider must be adjustable with the D-pad');
+    assert.match(activity, /postDelayed\(preview, 120L\)/, 'Zoom slider must preview live');
+    assert.match(activity, /setOnCancelListener\(d -> revert\.run\(\)\)/, 'Back/Cancel must restore the previous zoom');
+    assert.match(activity, /clearFlags\(WindowManager\.LayoutParams\.FLAG_DIM_BEHIND\)/, 'Slider must not dim the preview');
+    assert.match(activity, /p\.contains\(KEY_VIEWPORT\)/, 'Old Display size choice must be migrated');
+    ['display_size', 'zoom_value', 'zoom_hint', 'zoom_reset'].forEach((k) => {
         assert.match(read('android-tv/src/main/res/values/strings.xml'), new RegExp('name="' + k + '"'), 'en string ' + k);
         assert.match(read('android-tv/src/main/res/values-de/strings.xml'), new RegExp('name="' + k + '"'), 'de string ' + k);
+    });
+    ['values', 'values-de'].forEach((dir) => {
+        assert.match(read('android-tv/src/main/res/' + dir + '/strings.xml'), /name="zoom_hint" formatted="false"/, 'zoom_hint contains a literal %');
     });
 
     // 7) Plugin: the TV hero never exceeds the screen, with fallbacks for TV browsers without min()

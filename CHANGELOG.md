@@ -5,6 +5,9 @@ All notable changes to **StreamFlix for Jellyfin** are documented in this file a
 
 ## Stable Channel (`main`)
 
+### `v1.0.2.6-discover` (`1.0.2.6`) — StreamFlix TV zoom slider (fork)
+- **Zoom slider:** *Display size* in the StreamFlix TV hold-Back menu is now a D-pad slider from 50 % to 200 % in 5 % steps (100 % = the 1920px Smart TV layout) with a live, undimmed preview. OK saves, Reset returns to 100 %, Cancel/Back restores the previous value. The 1.0.2.5 size choice is migrated.
+
 ### `v1.0.2.5-discover` (`1.0.2.5`) — TV sizing fix (fork)
 - **StreamFlix TV app renders at TV scale:** Android TV WebViews report a 960×540 CSS viewport, so the TV layout (designed for the 1920×1080 viewport of Smart TV browsers) appeared twice as large and the hero billboard was taller than the screen. The app now sets a 1920px layout viewport before the page becomes visible, with a new *Display size* option (Small 1920 / Medium 1600 / Large 1280 / device default) in the hold-Back menu.
 - **TV hero never exceeds the screen:** In TV mode the hero billboard height, its paddings and content slot are capped relative to the viewport height (`min()` with the previous values kept as fallback for older TV browsers).

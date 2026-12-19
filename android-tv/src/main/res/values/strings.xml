@@ -10,10 +10,9 @@
     <string name="error_ssl">The server\'s certificate is not valid.</string>
     <string name="retry">Try again</string>
     <string name="display_size">Display size</string>
-    <string name="size_small">Small (TV default)</string>
-    <string name="size_medium">Medium</string>
-    <string name="size_large">Large</string>
-    <string name="size_device">Extra large (device default)</string>
+    <string name="zoom_value">%1$d %%</string>
+    <string name="zoom_hint" formatted="false">Use ◀ ▶ to adjust · 100 % = TV standard</string>
+    <string name="zoom_reset">Reset</string>
     <string name="change_server">Change server</string>
     <string name="reload">Reload</string>
     <string name="exit">Exit</string>

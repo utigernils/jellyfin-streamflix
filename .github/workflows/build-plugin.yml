@@ -18,15 +18,14 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-  PLUGIN_VERSION: "1.0.2.5"
-  RELEASE_TAG: "v1.0.2.5-discover"
+  PLUGIN_VERSION: "1.0.2.6"
+  RELEASE_TAG: "v1.0.2.6-discover"
   PLUGIN_GUID: "7cc1a505-91f6-4661-b4f9-7eee8be33b19"
   PLUGIN_NAME: "StreamFlix"
   PLUGIN_OVERVIEW: "Netflix-style UI, Household Profiles, Guest Passes, Seerr Requests & Seerr Discover Rows for Jellyfin"
   PLUGIN_DESCRIPTION: "Transforms Jellyfin Web into StreamFlix: a zero-flash cinema UI with Google/OIDC/QR sign-in, real Jellyfin user profiles with custom photo avatars, Kids Mode with bedtime enforcement, synchronized Watch Together, temporary QR Guest Passes, Skip Intro & Credits, keyless Seerr requests, and a toggleable Custom Client REST API (/StreamFlix/Api/v1)."
   PLUGIN_CHANGELOG: |
-    - StreamFlix TV app now renders the 1920x1080 TV layout instead of the WebView's 960x540 (everything was twice as large); new Display size option in the hold-Back menu
-    - TV hero billboard is capped relative to the screen height and is never taller than the screen
+    - StreamFlix TV: Display size is now a zoom slider (50-200 %, live preview, D-pad friendly)
 
 jobs:
   build-and-publish:
