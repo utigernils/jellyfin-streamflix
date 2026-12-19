@@ -9,6 +9,30 @@
     "imageUrl": "https://raw.githubusercontent.com/utigernils/jellyfin-streamflix/main/Jellyfin.Plugin.StreamFlix/thumb.png",
     "versions": [
       {
+        "version": "1.0.2.3",
+        "changelog": "Build for Jellyfin 12.x (.NET 10).\n\n- Custom accent color now applies everywhere: all hardcoded StreamFlix reds in the web UI (buttons, badges, progress bars, focus rings, gradients, Jellyfin theme variables) follow the configured accent\n- Derived light/dark/deep accent shades are computed from the configured color\n- The admin settings page follows the accent and previews it live while picking",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.3-discover/Jellyfin.Plugin.StreamFlix_1.0.2.3_12.0.0.zip",
+        "checksum": "378ad0e91c0bc13ed056c4994a2e624e",
+        "timestamp": "2026-12-18T17:10:42Z"
+      },
+      {
+        "version": "1.0.2.3",
+        "changelog": "Build for Jellyfin 10.11.x (.NET 9).\n\n- Custom accent color now applies everywhere: all hardcoded StreamFlix reds in the web UI (buttons, badges, progress bars, focus rings, gradients, Jellyfin theme variables) follow the configured accent\n- Derived light/dark/deep accent shades are computed from the configured color\n- The admin settings page follows the accent and previews it live while picking",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.3-discover/Jellyfin.Plugin.StreamFlix_1.0.2.3_10.11.0.zip",
+        "checksum": "2684da42065935e3b37e405b01291621",
+        "timestamp": "2026-12-18T17:10:42Z"
+      },
+      {
+        "version": "1.0.2.3",
+        "changelog": "Build for Jellyfin 10.9 - 10.10 (.NET 8).\n\n- Custom accent color now applies everywhere: all hardcoded StreamFlix reds in the web UI (buttons, badges, progress bars, focus rings, gradients, Jellyfin theme variables) follow the configured accent\n- Derived light/dark/deep accent shades are computed from the configured color\n- The admin settings page follows the accent and previews it live while picking",
+        "targetAbi": "10.9.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.3-discover/Jellyfin.Plugin.StreamFlix_1.0.2.3_10.9.0.zip",
+        "checksum": "154aa52f0714c929d76ba69e5d9bc1ed",
+        "timestamp": "2026-12-18T17:10:42Z"
+      },
+      {
         "version": "1.0.2.1",
         "changelog": "Build for Jellyfin 12.x (.NET 10).\n\n- **Seerr Discover Rows (fork):** The home screen now shows Seerr's Trending, Popular Movies and Popular Series lists as rows, including titles that are not in the library yet. Movies can be requested with one click, series open the season picker; titles that are already available are hidden.\n- **Controls:** Admin toggle `EnableSeerrDiscoverRows` (Plugin settings → Seerr), and the rows `seerrtrending`, `seerrmovies` and `seerrtv` can be hidden or reordered per profile like any other home row. Kids and Guest Pass permission gates from the Seerr settings apply.\n- Based on StreamFlix v1.0.2 (1.0.2.0).",
         "targetAbi": "12.0.0.0",
