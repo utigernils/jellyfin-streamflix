@@ -10,7 +10,7 @@
     }
     window.__STREAMFLIX_BOOTSTRAPPED__ = true;
 
-    var VERSION = '1.0.2.6';
+    var VERSION = '1.0.2.7';
     var memoryStorageFallback = {};
     var sessionMemoryFallback = {};
     var TV_PAIR_PENDING_KEY = 'streamflix_pending_tv_pair_v1';

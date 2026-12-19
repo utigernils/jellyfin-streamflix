@@ -1,0 +1,223 @@
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-family: "SamsungOne", "Samsung Sans", Arial, Helvetica, sans-serif;
+}
+
+#frame {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen,
+.overlay {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.screen {
+    background: #141414;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.72);
+}
+
+/* The zoom slider sits at the bottom without dimming, so the live preview stays readable. */
+.overlay-bottom {
+    background: transparent;
+    -webkit-box-align: end;
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+    padding-bottom: 48px;
+    box-sizing: border-box;
+}
+
+.panel {
+    width: 760px;
+    padding: 48px 64px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background: #1c1c1c;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    text-align: center;
+}
+
+.menu-panel {
+    width: 560px;
+}
+
+.zoom-panel {
+    width: 900px;
+    background: rgba(20, 20, 20, 0.94);
+}
+
+h1,
+h2 {
+    margin: 0 0 18px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 56px;
+}
+
+h2 {
+    font-size: 36px;
+}
+
+.accent {
+    color: #e50914;
+}
+
+.muted {
+    color: #a3a3a3;
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.muted-strong {
+    color: #e5e5e5;
+    font-size: 26px;
+    margin: 10px 0 18px;
+}
+
+.error {
+    color: #ff6b6b;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+input,
+button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 14px 0 0;
+    padding: 18px 24px;
+    font-size: 28px;
+    font-family: inherit;
+    border-radius: 12px;
+    outline: none;
+}
+
+input {
+    border: 3px solid #3a3a3a;
+    background: #0f0f0f;
+    color: #fff;
+}
+
+button {
+    border: 3px solid transparent;
+    background: #2e2e2e;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.row {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+}
+
+.row button {
+    margin-left: 8px;
+    margin-right: 8px;
+}
+
+input.focused,
+button.focused,
+.slider.focused {
+    border-color: #fff;
+    -webkit-transform: scale(1.03);
+    transform: scale(1.03);
+}
+
+button.focused {
+    background: #e50914;
+}
+
+.zoom-value {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.slider {
+    padding: 22px 18px;
+    border: 3px solid transparent;
+    border-radius: 14px;
+    outline: none;
+}
+
+.slider-track {
+    position: relative;
+    height: 10px;
+    border-radius: 5px;
+    background: #4a4a4a;
+}
+
+.slider-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 5px;
+    background: #e50914;
+}
+
+.slider-knob {
+    position: absolute;
+    top: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 64px;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    max-width: 1400px;
+    padding: 18px 32px;
+    border-radius: 14px;
+    background: rgba(20, 20, 20, 0.92);
+    color: #fff;
+    font-size: 26px;
+    z-index: 20;
+    text-align: center;
+}

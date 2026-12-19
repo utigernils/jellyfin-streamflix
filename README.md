@@ -6,6 +6,8 @@
 > The `Build Jellyfin Plugin & Update Repository Manifest` workflow builds all three Jellyfin targets, publishes a GitHub Release and updates `manifest.json` on every push to `main`.
 >
 > **Android TV / Google TV:** every release also carries `StreamFlix-TV.apk`, a full-screen remote-friendly shell that runs this StreamFlix UI on the TV (the official Jellyfin Android TV app is native and cannot show web plugins). See [`android-tv/README.md`](android-tv/README.md).
+>
+> **Samsung Smart TVs (Tizen):** every release also carries `StreamFlix-TV.wgt`, a full-screen Samsung TV app for this StreamFlix UI (the official Jellyfin Tizen app bundles its own web client and cannot show web plugins). See [`tizen/README.md`](tizen/README.md).
 
 <div align="center">
 

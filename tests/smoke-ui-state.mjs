@@ -7,6 +7,7 @@ import { runSeerrDiscoverRowChecks } from './smoke/06-seerr-discover-rows.mjs';
 import { runHeroAndRankBadgeChecks } from './smoke/07-hero-and-rank-badges.mjs';
 import { runAccentColorChecks } from './smoke/08-accent-colors.mjs';
 import { runAndroidTvShellChecks } from './smoke/09-android-tv-shell.mjs';
+import { runTizenShellChecks } from './smoke/10-tizen-shell.mjs';
 
 runBundleAndCssChecks();
 await runSessionAndGateChecks();
@@ -17,5 +18,6 @@ await runSeerrDiscoverRowChecks();
 await runHeroAndRankBadgeChecks();
 runAccentColorChecks();
 runAndroidTvShellChecks();
+runTizenShellChecks();
 
 console.log('ALL STREAMFLIX SMOKE CHECKS PASSED!');

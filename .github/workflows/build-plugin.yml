@@ -18,14 +18,16 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-  PLUGIN_VERSION: "1.0.2.6"
-  RELEASE_TAG: "v1.0.2.6-discover"
+  PLUGIN_VERSION: "1.0.2.7"
+  RELEASE_TAG: "v1.0.2.7-discover"
   PLUGIN_GUID: "7cc1a505-91f6-4661-b4f9-7eee8be33b19"
   PLUGIN_NAME: "StreamFlix"
   PLUGIN_OVERVIEW: "Netflix-style UI, Household Profiles, Guest Passes, Seerr Requests & Seerr Discover Rows for Jellyfin"
   PLUGIN_DESCRIPTION: "Transforms Jellyfin Web into StreamFlix: a zero-flash cinema UI with Google/OIDC/QR sign-in, real Jellyfin user profiles with custom photo avatars, Kids Mode with bedtime enforcement, synchronized Watch Together, temporary QR Guest Passes, Skip Intro & Credits, keyless Seerr requests, and a toggleable Custom Client REST API (/StreamFlix/Api/v1)."
   PLUGIN_CHANGELOG: |
-    - StreamFlix TV: Display size is now a zoom slider (50-200 %, live preview, D-pad friendly)
+    - New StreamFlix TV app for Samsung Smart TVs (StreamFlix-TV.wgt attached to every release) with colour-key menu and zoom slider
+    - TV-shell bridge for the Samsung app (ready, video activity, colour keys)
+    - Samsung remote Back (XF86Back / 10009) closes StreamFlix overlays
 
 jobs:
   build-and-publish:
@@ -319,3 +321,43 @@ jobs:
         run: |
           set -euo pipefail
           gh release upload "${RELEASE_TAG}" dist-tv/* --clobber
+
+  # StreamFlix TV for Samsung Smart TVs (tizen/): packaged and signed with the Tizen SDK's sample
+  # developer certificate (enough for TVs in Developer Mode up to Tizen 6.5; Tizen 7+ needs a
+  # Samsung certificate, e.g. via Jellyfin2Samsung's custom WGT install) and attached to the release.
+  tizen-wgt:
+    needs: build-and-publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Package StreamFlix TV for Samsung (Tizen)
+        env:
+          SFTV_SERVER_URL: ${{ vars.STREAMFLIX_TV_SERVER_URL }}
+        run: |
+          set -euo pipefail
+          IFS=. read -r v1 v2 v3 v4 <<< "${PLUGIN_VERSION}"
+          TIZEN_VERSION="$((10#${v1})).$((10#${v2})).$((10#${v3} * 100 + 10#${v4:-0}))"
+          rm -rf build-tizen dist-tizen
+          mkdir -p dist-tizen
+          cp -r tizen/app build-tizen
+          sed -i -E '/<widget /s/ version="[0-9.]+"/ version="'"${TIZEN_VERSION}"'"/' build-tizen/config.xml
+          grep -q "version=\"${TIZEN_VERSION}\"" build-tizen/config.xml
+          python3 -c 'import json, os, sys; url = os.environ.get("SFTV_SERVER_URL", "").strip(); open(sys.argv[1], "w").write("window.STREAMFLIX_TV_CONFIG = " + json.dumps({"defaultServerUrl": url}) + ";\n")' build-tizen/js/config.js
+          chmod -R a+rwX build-tizen dist-tizen
+          docker run --rm -v "${PWD}/build-tizen:/app" -v "${PWD}/dist-tizen:/out" vitalets/tizen-webos-sdk:3.0 \
+            tizen package -t wgt -o /out -- /app
+          WGT="$(ls dist-tizen/*.wgt | head -n 1)"
+          mv "${WGT}" dist-tizen/StreamFlix-TV.wgt
+          cp dist-tizen/StreamFlix-TV.wgt "dist-tizen/StreamFlix-TV_${PLUGIN_VERSION}.wgt"
+          (cd dist-tizen && sha256sum "StreamFlix-TV_${PLUGIN_VERSION}.wgt" > "StreamFlix-TV_${PLUGIN_VERSION}.wgt.sha256")
+          unzip -l dist-tizen/StreamFlix-TV.wgt
+          ls -la dist-tizen
+
+      - name: Attach WGT to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload "${RELEASE_TAG}" dist-tizen/* --clobber

@@ -110,6 +110,10 @@
         if (k === 'Escape' || k === 'GoBack' || k === 'BrowserBack') {
             return true;
         }
+        // Samsung Tizen remotes send XF86Back (keyCode 10009); webOS sends GoBack (461).
+        if (k === 'XF86Back' || ev.keyCode === 10009 || ev.keyCode === 461) {
+            return true;
+        }
         if (k === 'Backspace' && !isEditableTarget(ev.target)) {
             return true;
         }

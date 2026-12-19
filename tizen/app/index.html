@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920, user-scalable=no">
+    <title>StreamFlix TV</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <iframe id="frame" title="StreamFlix" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+
+    <section id="setup" class="screen hidden" aria-live="polite">
+        <div class="panel">
+            <h1 class="brand">StreamFlix <span class="accent">TV</span></h1>
+            <p id="setup-hint" class="muted-strong"></p>
+            <input id="server" type="url" autocomplete="off" spellcheck="false" data-focus>
+            <p id="setup-example" class="muted"></p>
+            <p id="setup-error" class="error hidden"></p>
+            <button id="connect" type="button" data-focus></button>
+            <p id="setup-tip" class="muted"></p>
+        </div>
+    </section>
+
+    <section id="menu" class="overlay hidden">
+        <div class="panel menu-panel">
+            <h2>StreamFlix TV</h2>
+            <button id="menu-reload" type="button" data-focus></button>
+            <button id="menu-zoom" type="button" data-focus></button>
+            <button id="menu-server" type="button" data-focus></button>
+            <button id="menu-exit" type="button" data-focus></button>
+        </div>
+    </section>
+
+    <section id="zoom" class="overlay overlay-bottom hidden">
+        <div class="panel zoom-panel">
+            <h2 id="zoom-title"></h2>
+            <div id="zoom-value" class="zoom-value">100 %</div>
+            <div id="zoom-slider" class="slider" data-focus tabindex="0" role="slider" aria-valuemin="50" aria-valuemax="200">
+                <div class="slider-track"><div id="zoom-fill" class="slider-fill"></div><div id="zoom-knob" class="slider-knob"></div></div>
+            </div>
+            <p id="zoom-hint" class="muted"></p>
+            <div class="row">
+                <button id="zoom-ok" type="button" data-focus></button>
+                <button id="zoom-reset" type="button" data-focus></button>
+                <button id="zoom-cancel" type="button" data-focus></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="error" class="overlay hidden">
+        <div class="panel">
+            <h2 id="error-title"></h2>
+            <p id="error-server" class="muted"></p>
+            <p id="error-detail" class="muted-strong"></p>
+            <button id="error-retry" type="button" data-focus></button>
+            <button id="error-server-btn" type="button" data-focus></button>
+        </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -5,6 +5,11 @@ All notable changes to **StreamFlix for Jellyfin** are documented in this file a
 
 ## Stable Channel (`main`)
 
+### `v1.0.2.7-discover` (`1.0.2.7`) — StreamFlix TV for Samsung (fork)
+- **StreamFlix TV for Samsung Smart TVs:** New `tizen/` app that shows the server's own Jellyfin Web (with StreamFlix) full screen in a frame, with first-start server setup, registered media and colour keys, a colour-key menu (Reload, Display size, Change server, Exit) and a 50–200 % zoom slider with live preview that is suspended during video playback. The release workflow packages `StreamFlix-TV.wgt` with the Tizen SDK image (`vitalets/tizen-webos-sdk:3.0`) and attaches it to the release.
+- **TV-shell bridge:** New `14a2-tv-shell-bridge.js`, active only inside the Samsung app's frame (Tizen User-Agent + `sftvShell=tizen`): reports readiness and video activity, forwards colour keys and pauses media when the app is backgrounded. It posts only these flags.
+- **Samsung Back key:** `XF86Back` / keyCode `10009` (and webOS `461`) now count as remote Back, so StreamFlix overlays close with the Samsung remote.
+
 ### `v1.0.2.6-discover` (`1.0.2.6`) — StreamFlix TV zoom slider (fork)
 - **Zoom slider:** *Display size* in the StreamFlix TV hold-Back menu is now a D-pad slider from 50 % to 200 % in 5 % steps (100 % = the 1920px Smart TV layout) with a live, undimmed preview. OK saves, Reset returns to 100 %, Cancel/Back restores the previous value. The 1.0.2.5 size choice is migrated.
 
