@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <JellyfinTarget Condition="'$(JellyfinTarget)' == ''">jf109</JellyfinTarget>
-    <StreamFlixVersion Condition="'$(StreamFlixVersion)' == ''">1.0.2.4</StreamFlixVersion>
+    <StreamFlixVersion Condition="'$(StreamFlixVersion)' == ''">1.0.2.5</StreamFlixVersion>
     <RootNamespace>Jellyfin.Plugin.StreamFlix</RootNamespace>
     <AssemblyName>Jellyfin.Plugin.StreamFlix</AssemblyName>
     <Version>$(StreamFlixVersion)</Version>

@@ -461,13 +461,19 @@ html.layout-tv .streamflix-search-box {
 body.bfx-tv-mode #streamflix-hero-billboard,
 html.layout-tv #streamflix-hero-billboard {
     min-height: clamp(560px, 74vh, 880px);
+    /* Never taller than the screen on small TV viewports (min() is skipped by old TV browsers) */
+    min-height: min(clamp(560px, 74vh, 880px), 86vh);
+    max-height: 90vh;
     margin-bottom: -84px !important;
     padding-top: var(--bfx-hero-pad-top, 148px);
+    padding-top: min(var(--bfx-hero-pad-top, 148px), 14vh);
     padding-bottom: 132px !important;
+    padding-bottom: min(132px, 12vh) !important;
 }
 body.bfx-tv-mode .streamflix-hero-content-slot,
 html.layout-tv .streamflix-hero-content-slot {
     min-height: 436px;
+    min-height: min(436px, 54vh);
 }
 body.bfx-tv-mode .streamflix-hero-title,
 html.layout-tv .streamflix-hero-title {

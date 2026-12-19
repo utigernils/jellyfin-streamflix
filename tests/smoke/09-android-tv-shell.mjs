@@ -95,7 +95,69 @@ export function runAndroidTvShellChecks() {
     ['play', 'playing', 'pause', 'ended'].forEach((t) => assert.ok(docListeners[t], 'hook listens to ' + t));
     new vm.Script(read('android-tv/src/main/assets/pause-media.js'));
 
-    // 6) Release workflow builds the APK after the plugin and attaches it to the release
+    // 6) TV viewport: the shell renders the 1920px Smart TV layout instead of the WebView's 960x540
+    const vpJs = read('android-tv/src/main/assets/viewport.js');
+    function makeHead() {
+        const head = { children: [], appendChild(el) { el.parentNode = head; head.children.push(el); }, removeChild(el) { head.children = head.children.filter((c) => c !== el); } };
+        return head;
+    }
+    function makeMeta(content) {
+        const attrs = { name: 'viewport', content };
+        return { getAttribute: (k) => attrs[k], setAttribute: (k, v) => { attrs[k] = v; } };
+    }
+    function runViewport(cfg, head, observers) {
+        const doc = {
+            head,
+            getElementsByTagName: () => [head],
+            querySelectorAll: () => head.children.filter((c) => c.getAttribute('name') === 'viewport'),
+            createElement: () => makeMeta(undefined),
+        };
+        const win = {
+            __streamflixTvViewport: cfg,
+            MutationObserver: class { constructor(fn) { this.fn = fn; observers.push(this); } observe() {} },
+        };
+        win.window = win;
+        win.document = doc;
+        const ctx = vm.createContext(win);
+        return { ctx, result: vm.runInContext(vpJs, ctx) };
+    }
+    const head = makeHead();
+    head.appendChild(makeMeta('width=device-width, initial-scale=1'));
+    head.appendChild(makeMeta('width=device-width'));
+    const observers = [];
+    const { ctx: vpCtx, result } = runViewport({ width: 1920, scale: 0.5 }, head, observers);
+    assert.equal(result, true, 'viewport script must apply');
+    assert.equal(head.children.length, 1, 'duplicate viewport metas must be removed');
+    assert.equal(head.children[0].getAttribute('content'), 'width=1920, initial-scale=0.5, minimum-scale=0.5, maximum-scale=0.5, user-scalable=no');
+    head.children[0].setAttribute('content', 'width=device-width');
+    observers[0].fn();
+    assert.match(head.children[0].getAttribute('content'), /^width=1920,/, 'observer must restore the TV viewport if the page rewrites it');
+    vpCtx.__streamflixTvViewport = { width: 0, scale: 1 };
+    vm.runInContext(vpJs, vpCtx);
+    assert.match(head.children[0].getAttribute('content'), /^width=device-width, initial-scale=1/, 'width 0 must restore the device default');
+    assert.equal(observers.length, 1, 'only one observer may be installed');
+    const emptyHead = makeHead();
+    runViewport({ width: 1600, scale: 0.6 }, emptyHead, []);
+    assert.equal(emptyHead.children.length, 1, 'missing viewport meta must be created');
+
+    assert.match(activity, /VIEWPORT_WIDTHS = \{1920, 1600, 1280, 0\}/, 'Display size options');
+    assert.match(activity, /DEFAULT_VIEWPORT_WIDTH = 1920/, 'Default must match Smart TV browsers (1920x1080)');
+    assert.match(activity, /onPageCommitVisible[\s\S]*?applyViewport\(view\)/, 'Viewport must be applied before the page becomes visible');
+    assert.match(activity, /showDisplaySizeMenu\(\)/, 'Hold-Back menu must offer Display size');
+    ['display_size', 'size_small', 'size_medium', 'size_large', 'size_device'].forEach((k) => {
+        assert.match(read('android-tv/src/main/res/values/strings.xml'), new RegExp('name="' + k + '"'), 'en string ' + k);
+        assert.match(read('android-tv/src/main/res/values-de/strings.xml'), new RegExp('name="' + k + '"'), 'de string ' + k);
+    });
+
+    // 7) Plugin: the TV hero never exceeds the screen, with fallbacks for TV browsers without min()
+    const tvCss = read('Jellyfin.Plugin.StreamFlix/Web/css/05-phone-tv-and-player-drawers.css');
+    const heroRule = (tvCss.match(/body\.bfx-tv-mode #streamflix-hero-billboard,\s*html\.layout-tv #streamflix-hero-billboard\s*\{[^}]*\}/) || [''])[0];
+    assert.match(heroRule, /min-height: clamp\(560px, 74vh, 880px\);\s*\n[^\n]*\n\s*min-height: min\(clamp\(560px, 74vh, 880px\), 86vh\);/, 'TV hero min-height must be capped by the viewport, keeping the old value as fallback');
+    assert.match(heroRule, /max-height: 90vh;/, 'TV hero must never be taller than the screen');
+    assert.match(heroRule, /padding-bottom: min\(132px, 12vh\) !important;/, 'TV hero bottom padding must scale down on small viewports');
+    assert.match(tvCss, /min-height: 436px;\s*\n\s*min-height: min\(436px, 54vh\);/, 'TV hero content slot must scale down on small viewports');
+
+    // 8) Release workflow builds the APK after the plugin and attaches it to the release
     const wf = read('.github/workflows/build-plugin.yml');
     assert.match(wf, /android-tv-apk:\s*\n\s*needs: build-and-publish/, 'APK job must run after the plugin release');
     assert.match(wf, /gradle -p android-tv --no-daemon assembleRelease/, 'APK job must build android-tv');

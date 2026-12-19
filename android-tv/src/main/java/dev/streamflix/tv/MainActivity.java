@@ -67,6 +67,10 @@ public class MainActivity extends Activity {
 
     private static final String PREFS = "streamflix_tv";
     private static final String KEY_SERVER = "server_url";
+    private static final String KEY_VIEWPORT = "viewport_width";
+    /** Layout widths offered under "Display size"; 0 = device default. 1920 matches Smart TV browsers. */
+    private static final int[] VIEWPORT_WIDTHS = {1920, 1600, 1280, 0};
+    private static final int DEFAULT_VIEWPORT_WIDTH = 1920;
     private static final long LONG_PRESS_MS = 700L;
     private static final long EXIT_WINDOW_MS = 2000L;
     private static final Pattern HOME_ROUTE = Pattern.compile("#/?(home(\\.html)?)?/?(\\?.*)?$", Pattern.CASE_INSENSITIVE);
@@ -81,6 +85,7 @@ public class MainActivity extends Activity {
     private String backJs = "";
     private String playbackHookJs = "";
     private String pauseMediaJs = "";
+    private String viewportJs = "";
     private long backDownAt = -1L;
     private long lastExitPromptAt = 0L;
 
@@ -95,6 +100,7 @@ public class MainActivity extends Activity {
         backJs = readAsset("back.js");
         playbackHookJs = readAsset("playback-hook.js");
         pauseMediaJs = readAsset("pause-media.js");
+        viewportJs = readAsset("viewport.js");
 
         serverUrl = normalizeServerUrl(prefs().getString(KEY_SERVER, null));
         if (serverUrl == null) {
@@ -114,6 +120,7 @@ public class MainActivity extends Activity {
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
         webView = new WebView(this);
         webView.setBackgroundColor(Color.BLACK);
+        webView.setAlpha(0f);
         webView.setFocusable(true);
         webView.setFocusableInTouchMode(true);
 
@@ -168,8 +175,16 @@ public class MainActivity extends Activity {
         }
 
         @Override
+        public void onPageCommitVisible(WebView view, String url) {
+            applyViewport(view);
+            mainHandler.postDelayed(() -> view.setAlpha(1f), 150L);
+        }
+
+        @Override
         public void onPageFinished(WebView view, String url) {
+            applyViewport(view);
             view.evaluateJavascript(playbackHookJs, null);
+            view.setAlpha(1f);
         }
 
         @Override
@@ -311,6 +326,7 @@ public class MainActivity extends Activity {
     private void showMenu() {
         String[] items = {
                 getString(R.string.reload),
+                getString(R.string.display_size),
                 getString(R.string.change_server),
                 getString(R.string.exit),
         };
@@ -324,12 +340,69 @@ public class MainActivity extends Activity {
                             startWeb();
                         }
                     } else if (which == 1) {
+                        showDisplaySizeMenu();
+                    } else if (which == 2) {
                         showSetup(null);
                     } else {
                         finish();
                     }
                 })
                 .show();
+    }
+
+    private void showDisplaySizeMenu() {
+        String[] items = {
+                getString(R.string.size_small),
+                getString(R.string.size_medium),
+                getString(R.string.size_large),
+                getString(R.string.size_device),
+        };
+        int current = viewportWidth();
+        int checked = 0;
+        for (int i = 0; i < VIEWPORT_WIDTHS.length; i++) {
+            if (VIEWPORT_WIDTHS[i] == current) {
+                checked = i;
+            }
+        }
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle(R.string.display_size)
+                .setSingleChoiceItems(items, checked, (dialog, which) -> {
+                    prefs().edit().putInt(KEY_VIEWPORT, VIEWPORT_WIDTHS[which]).apply();
+                    if (webView != null) {
+                        applyViewport(webView);
+                    }
+                    dialog.dismiss();
+                })
+                .show();
+    }
+
+    private int viewportWidth() {
+        int width = prefs().getInt(KEY_VIEWPORT, DEFAULT_VIEWPORT_WIDTH);
+        for (int allowed : VIEWPORT_WIDTHS) {
+            if (allowed == width) {
+                return width;
+            }
+        }
+        return DEFAULT_VIEWPORT_WIDTH;
+    }
+
+    /** Sets the page's layout viewport to the chosen width (see assets/viewport.js). */
+    private void applyViewport(WebView view) {
+        int target = viewportWidth();
+        int widthPx = view.getWidth() > 0 ? view.getWidth() : getResources().getDisplayMetrics().widthPixels;
+        float density = getResources().getDisplayMetrics().density;
+        float deviceCssWidth = density > 0 ? widthPx / density : widthPx;
+        String config = viewportConfigJs(target, deviceCssWidth);
+        view.evaluateJavascript(config + viewportJs, null);
+    }
+
+    /** JS that publishes the viewport config; width 0 (or not wider than the device) keeps the default. */
+    static String viewportConfigJs(int targetWidth, float deviceCssWidth) {
+        if (targetWidth <= 0 || deviceCssWidth <= 0 || targetWidth <= deviceCssWidth) {
+            return "window.__streamflixTvViewport={width:0,scale:1};\n";
+        }
+        float scale = deviceCssWidth / targetWidth;
+        return String.format(Locale.ROOT, "window.__streamflixTvViewport={width:%d,scale:%.4f};\n", targetWidth, scale);
     }
 
     // ------------------------------------------------------------------ setup & error screens
@@ -458,6 +531,7 @@ public class MainActivity extends Activity {
         // Only reached while the setup/error screen is shown (dispatchKeyEvent handles the web view).
         if (overlay != null && webView != null && serverUrl != null) {
             removeOverlay();
+            webView.setAlpha(1f);
             webView.requestFocus();
             return;
         }

@@ -5,6 +5,10 @@ All notable changes to **StreamFlix for Jellyfin** are documented in this file a
 
 ## Stable Channel (`main`)
 
+### `v1.0.2.5-discover` (`1.0.2.5`) — TV sizing fix (fork)
+- **StreamFlix TV app renders at TV scale:** Android TV WebViews report a 960×540 CSS viewport, so the TV layout (designed for the 1920×1080 viewport of Smart TV browsers) appeared twice as large and the hero billboard was taller than the screen. The app now sets a 1920px layout viewport before the page becomes visible, with a new *Display size* option (Small 1920 / Medium 1600 / Large 1280 / device default) in the hold-Back menu.
+- **TV hero never exceeds the screen:** In TV mode the hero billboard height, its paddings and content slot are capped relative to the viewport height (`min()` with the previous values kept as fallback for older TV browsers).
+
 ### `v1.0.2.4-discover` (`1.0.2.4`) — StreamFlix TV for Android TV (fork)
 - **StreamFlix TV APK:** New `android-tv/` app, a full-screen Android TV / Google TV shell around Jellyfin Web with a home-screen banner, TV User-Agent (`StreamFlixTV/<version> (Android TV)`), remote Back forwarded as webOS-style `GoBack` (461), hold-Back menu (Reload / Change server / Exit), keep-awake only during playback and pause on leaving the app. The release workflow builds it after the plugin and attaches `StreamFlix-TV.apk` to the release (optional stable signing via `SFTV_KEYSTORE_BASE64` / `SFTV_KEYSTORE_PASSWORD` secrets, optional `STREAMFLIX_TV_SERVER_URL` variable).
 - **TV detection:** `Chromecast` and `StreamFlixTV` user agents now switch StreamFlix to its D-pad TV layout (also helps the Jellyfin mobile app sideloaded on a Chromecast with Google TV).

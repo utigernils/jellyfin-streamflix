@@ -8,6 +8,11 @@
     <string name="error_title">Server nicht erreichbar</string>
     <string name="error_ssl">Das Zertifikat des Servers ist ungültig.</string>
     <string name="retry">Erneut versuchen</string>
+    <string name="display_size">Anzeigegrösse</string>
+    <string name="size_small">Klein (TV-Standard)</string>
+    <string name="size_medium">Mittel</string>
+    <string name="size_large">Gross</string>
+    <string name="size_device">Sehr gross (Geräte-Standard)</string>
     <string name="change_server">Server ändern</string>
     <string name="reload">Neu laden</string>
     <string name="exit">Beenden</string>
