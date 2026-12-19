@@ -9,6 +9,30 @@
     "imageUrl": "https://raw.githubusercontent.com/utigernils/jellyfin-streamflix/main/Jellyfin.Plugin.StreamFlix/thumb.png",
     "versions": [
       {
+        "version": "1.0.2.7",
+        "changelog": "Build for Jellyfin 12.x (.NET 10).\n\n- New StreamFlix TV app for Samsung Smart TVs (StreamFlix-TV.wgt attached to every release) with colour-key menu and zoom slider\n- TV-shell bridge for the Samsung app (ready, video activity, colour keys)\n- Samsung remote Back (XF86Back / 10009) closes StreamFlix overlays",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.7-discover/Jellyfin.Plugin.StreamFlix_1.0.2.7_12.0.0.zip",
+        "checksum": "cf0b247e803b25c23cb9372455911560",
+        "timestamp": "2026-12-19T10:31:50Z"
+      },
+      {
+        "version": "1.0.2.7",
+        "changelog": "Build for Jellyfin 10.11.x (.NET 9).\n\n- New StreamFlix TV app for Samsung Smart TVs (StreamFlix-TV.wgt attached to every release) with colour-key menu and zoom slider\n- TV-shell bridge for the Samsung app (ready, video activity, colour keys)\n- Samsung remote Back (XF86Back / 10009) closes StreamFlix overlays",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.7-discover/Jellyfin.Plugin.StreamFlix_1.0.2.7_10.11.0.zip",
+        "checksum": "d1f6bc20647592247322bc1550f13f90",
+        "timestamp": "2026-12-19T10:31:50Z"
+      },
+      {
+        "version": "1.0.2.7",
+        "changelog": "Build for Jellyfin 10.9 - 10.10 (.NET 8).\n\n- New StreamFlix TV app for Samsung Smart TVs (StreamFlix-TV.wgt attached to every release) with colour-key menu and zoom slider\n- TV-shell bridge for the Samsung app (ready, video activity, colour keys)\n- Samsung remote Back (XF86Back / 10009) closes StreamFlix overlays",
+        "targetAbi": "10.9.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.7-discover/Jellyfin.Plugin.StreamFlix_1.0.2.7_10.9.0.zip",
+        "checksum": "7a8b0cad33f7f5923ce64b966c1f885a",
+        "timestamp": "2026-12-19T10:31:50Z"
+      },
+      {
         "version": "1.0.2.6",
         "changelog": "Build for Jellyfin 12.x (.NET 10).\n\n- StreamFlix TV: Display size is now a zoom slider (50-200 %, live preview, D-pad friendly)",
         "targetAbi": "12.0.0.0",
