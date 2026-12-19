@@ -9,6 +9,30 @@
     "imageUrl": "https://raw.githubusercontent.com/utigernils/jellyfin-streamflix/main/Jellyfin.Plugin.StreamFlix/thumb.png",
     "versions": [
       {
+        "version": "1.0.2.6",
+        "changelog": "Build for Jellyfin 12.x (.NET 10).\n\n- StreamFlix TV: Display size is now a zoom slider (50-200 %, live preview, D-pad friendly)",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.6-discover/Jellyfin.Plugin.StreamFlix_1.0.2.6_12.0.0.zip",
+        "checksum": "c61e6d6275a80f6ce8fbf8964082f391",
+        "timestamp": "2026-12-19T10:00:26Z"
+      },
+      {
+        "version": "1.0.2.6",
+        "changelog": "Build for Jellyfin 10.11.x (.NET 9).\n\n- StreamFlix TV: Display size is now a zoom slider (50-200 %, live preview, D-pad friendly)",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.6-discover/Jellyfin.Plugin.StreamFlix_1.0.2.6_10.11.0.zip",
+        "checksum": "51ab0ecb1cf4773266d60f2d194388d1",
+        "timestamp": "2026-12-19T10:00:26Z"
+      },
+      {
+        "version": "1.0.2.6",
+        "changelog": "Build for Jellyfin 10.9 - 10.10 (.NET 8).\n\n- StreamFlix TV: Display size is now a zoom slider (50-200 %, live preview, D-pad friendly)",
+        "targetAbi": "10.9.0.0",
+        "sourceUrl": "https://github.com/utigernils/jellyfin-streamflix/releases/download/v1.0.2.6-discover/Jellyfin.Plugin.StreamFlix_1.0.2.6_10.9.0.zip",
+        "checksum": "edbc28aca2e2f908b226a553d7e1fe4d",
+        "timestamp": "2026-12-19T10:00:26Z"
+      },
+      {
         "version": "1.0.2.5",
         "changelog": "Build for Jellyfin 12.x (.NET 10).\n\n- StreamFlix TV app now renders the 1920x1080 TV layout instead of the WebView's 960x540 (everything was twice as large); new Display size option in the hold-Back menu\n- TV hero billboard is capped relative to the screen height and is never taller than the screen",
         "targetAbi": "12.0.0.0",
